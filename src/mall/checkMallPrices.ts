@@ -123,7 +123,9 @@ function checkKnuckleboneStore(): void {
   const shopText = visitUrl("main.php?pwd&talktosocp=1", false, true);
   const special = shopText.match(/value="Daily Special: ([^<]+)"/);
   if (special) {
-    print(`Skeleton special: ${special[1]}`, "green");
+    // The price follows the special's button, e.g. "(442 knucklebones)".
+    const cost = shopText.match(/Daily Special:[\s\S]*?\((\d+) knucklebones\)/);
+    print(`Skeleton special: ${special[1]}${cost ? ` (${cost[1]} knucklebones)` : ""}`, "green");
     printPrice(toItem(special[1]), "green");
   } else {
     print("Couldn't find skellie special!", "red");
