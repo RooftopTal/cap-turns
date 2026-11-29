@@ -1175,7 +1175,9 @@ function checkKnuckleboneStore() {
   var shopText = kolmafia.visitUrl("main.php?pwd&talktosocp=1", false, true);
   var special = shopText.match(/value="Daily Special: ([^<]+)"/);
   if (special) {
-    kolmafia.print("Skeleton special: ".concat(special[1]), "green");
+    // The price follows the special's button, e.g. "(442 knucklebones)".
+    var cost = shopText.match(/Daily Special:[\s\S]*?\((\d+) knucklebones\)/);
+    kolmafia.print("Skeleton special: ".concat(special[1]).concat(cost ? " (".concat(cost[1], " knucklebones)") : ""), "green");
     printPrice(kolmafia.toItem(special[1]), "green");
   } else {
     kolmafia.print("Couldn't find skellie special!", "red");
