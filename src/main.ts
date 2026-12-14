@@ -1,5 +1,5 @@
 import { Args } from "grimoire-kolmafia";
-import { cliExecute, getProperty, holiday, myName, myPath, print, runChoice, userConfirm, visitUrl } from "kolmafia";
+import { cliExecute, getProperty, holiday, myName, myPath, print, runChoice, setProperty, userConfirm, visitUrl } from "kolmafia";
 import { $path, get } from "libram";
 import { aftercoreActions, trickOrTreat } from "./farming/aftercore";
 import { clearPledge } from "./daily/clearPledge";
@@ -83,6 +83,25 @@ export const args = Args.create("cap", "Captain Yaksworth's daily turns.", {
     default: true,
   }),
 });
+
+/** Runs autoscend, first setting whether it should free the king at the end.
+ * It can only do that as one of the six standard classes; anything else (an
+ * avatar path such as Boris) gets an abort at the prism whatever the setting,
+ * so there we keep auto_stayInRun on and free the king ourselves. Either way
+ * an abort from autoscend halts cap too: nothing after this call runs. */
+function runAutoscend(freeKingItself: boolean): void {
+  setProperty("auto_stayInRun", String(!freeKingItself));
+  cliExecute("autoscend");
+}
+
+/** Boris's prism asks which class to become; 1 is Seal Clubber
+ * (2 TT, 3 PM, 4 SA, 5 DB, 6 AT). */
+function freeBorisKing(): void {
+  visitUrl("place.php?whichplace=nstower&action=ns_11_prism");
+  visitUrl("main.php");
+  runChoice(1);
+  visitUrl("main.php");
+}
 
 /** What this run was asked to do, as daily-cap.ash used to print it --
  * the first thing to check when a day goes wrong. */
@@ -285,17 +304,15 @@ export function main(command?: string): void {
     // runningSccs/runningSmol (which may just be whatever --path defaulted
     // to and could be wrong).
     if (effectiveBoris) {
-      // Only need to do basic autoscend
-      cliExecute("autoscend");
-
-      // ...and break prism
-      visitUrl("place.php?whichplace=nstower&action=ns_11_prism");
-      visitUrl("main.php");
-      runChoice(1); // 1 is SC, 2 is TT, 3 is PM, 4 is SA, 5 is DB, 6 is AT
-      visitUrl("main.php");
+      // step13 = the Sorceress is beaten and the king is waiting in the
+      // prism: autoscend stopped there on an earlier run (its stop halts cap
+      // too), so this run only has to free him.
+      if (get("questL13Final") !== "step13") {
+        runAutoscend(false);
+      }
+      freeBorisKing();
     } else if (effectiveStandard) {
-      // Only need to do basic autoscend
-      cliExecute("autoscend");
+      runAutoscend(true);
     } else if (runningSccs) {
       run("run_sccs_ascension");
     } else if (runningSmol) {
