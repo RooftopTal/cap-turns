@@ -375,6 +375,11 @@ export function main(command?: string): void {
   print("storing mall data");
   run("store_mall_data");
 
+  // pvp-safety closets anything worth stealing, and philter can't see the
+  // closet: without this, yesterday's closeted stock is invisible to it, so
+  // it builds up more. Empty it so philter works from the real totals.
+  print("emptying the closet so philter sees everything");
+  cliExecute("closet empty");
   print("one last philter for the day");
   cliExecute("philter");
   run("pvp-safety");
