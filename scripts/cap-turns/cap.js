@@ -1582,6 +1582,27 @@ var PropertiesManager = /*#__PURE__*/function () {
 _defineProperty(PropertiesManager, "EMPTY_PREFERENCE", Symbol("empty preference"));
 
 /**
+ * Clamp a number between lower and upper bounds.
+ *
+ * @param n Number to clamp.
+ * @param min Lower bound.
+ * @param max Upper bound.
+ * @returns Clamped value
+ */
+function clamp(n, min, max) {
+  return Math.max(min, Math.min(max, n));
+}
+/**
+ * Sum an array of numbers.
+ *
+ * @param addends Addends to sum.
+ * @param x Property or mapping function of addends to sum
+ * @returns Sum of numbers
+ */
+function sum(addends, x) {
+  return addends.reduce((subtotal, element) => subtotal + (typeof x === "function" ? x(element) : element[x]), 0);
+}
+/**
  * Checks if two arrays contain the same elements in the same quantity.
  *
  * @param a First array for comparison
@@ -1627,6 +1648,19 @@ function splitByCommasWithEscapes(str) {
   }
   returnValue.push(currentString.trim());
   return returnValue;
+}
+/**
+ * Let Typescript see that you're working with tuples!
+ *
+ * @param args A spread array to interpret as a tuple
+ * @returns The given arg, its type now interpreted as a tuple
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function tuple() {
+  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+    args[_key] = arguments[_key];
+  }
+  return args;
 }
 /**
  * Used to collapse a Delayed<T, S> object into an entity of type "T" as represented by the object.
@@ -1788,7 +1822,7 @@ var $item = createSingleConstant(kolmafia.Item, kolmafia.toItem);
  *
  * @category In-game constant
  */
-createPluralConstant(kolmafia.Item);
+var $items = createPluralConstant(kolmafia.Item);
 /**
  * A Location specified by name.
  *
@@ -1820,7 +1854,7 @@ createPluralConstant(kolmafia.Modifier);
  *
  * @category In-game constant
  */
-createSingleConstant(kolmafia.Monster, kolmafia.toMonster);
+var $monster = createSingleConstant(kolmafia.Monster, kolmafia.toMonster);
 /**
  * A list of Monsters specified by a comma-separated list of names.
  * For a list of all possible Monsters, leave the template string blank.
@@ -1846,7 +1880,7 @@ createPluralConstant(kolmafia.Path);
  *
  * @category In-game constant
  */
-createSingleConstant(kolmafia.Phylum, kolmafia.toPhylum);
+var $phylum = createSingleConstant(kolmafia.Phylum, kolmafia.toPhylum);
 /**
  * A list of Phyla specified by a comma-separated list of names.
  * For a list of all possible Phyla, leave the template string blank.
@@ -1920,7 +1954,7 @@ createSingleConstant(kolmafia.Thrall, kolmafia.toThrall);
  */
 createPluralConstant(kolmafia.Thrall);
 
-var _templateObject$l, _templateObject10$4, _templateObject11$4, _templateObject12$4, _templateObject13$4, _templateObject14$4, _templateObject15$4, _templateObject16$3, _templateObject17$3, _templateObject18$3, _templateObject19$3, _templateObject20$3, _templateObject21$2, _templateObject22$2, _templateObject23$2, _templateObject24$2, _templateObject25$2, _templateObject26$2, _templateObject27$2, _templateObject28$2, _templateObject29$2, _templateObject30$2, _templateObject31$2, _templateObject32$2, _templateObject33$2, _templateObject34$2, _templateObject35$2, _templateObject48$2, _templateObject49$1, _templateObject50$1, _templateObject51$1, _templateObject52$1, _templateObject53$1;
+var _templateObject$p, _templateObject10$6, _templateObject11$6, _templateObject12$6, _templateObject13$6, _templateObject14$6, _templateObject15$5, _templateObject16$4, _templateObject17$4, _templateObject18$4, _templateObject19$4, _templateObject20$4, _templateObject21$3, _templateObject22$3, _templateObject23$3, _templateObject24$3, _templateObject25$3, _templateObject26$3, _templateObject27$3, _templateObject28$3, _templateObject29$3, _templateObject30$3, _templateObject31$3, _templateObject32$3, _templateObject33$3, _templateObject34$3, _templateObject35$3, _templateObject47$3, _templateObject48$3, _templateObject49$2, _templateObject50$2, _templateObject51$2, _templateObject52$2, _templateObject53$2;
 /**
  * Determine whether the Skill or Effect provided is an Accordion Thief song
  *
@@ -1933,7 +1967,7 @@ function isSong(skillOrEffect) {
     return true;
   } else {
     var skill = skillOrEffect instanceof kolmafia.Effect ? kolmafia.toSkill(skillOrEffect) : skillOrEffect;
-    return skill["class"] === $class(_templateObject$l || (_templateObject$l = _taggedTemplateLiteral(["Accordion Thief"]))) && skill.buff;
+    return skill["class"] === $class(_templateObject$p || (_templateObject$p = _taggedTemplateLiteral(["Accordion Thief"]))) && skill.buff;
   }
 }
 /**
@@ -1944,7 +1978,7 @@ function isSong(skillOrEffect) {
  * @param quantity Minimum quantity the player must have to pass
  * @returns Whether the player meets the requirements of owning the supplied thing
  */
-function have(thing) {
+function have$1(thing) {
   var quantity = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1;
   if (thing instanceof kolmafia.Effect) {
     return kolmafia.haveEffect(thing) >= quantity;
@@ -2071,7 +2105,7 @@ function ensureEffect(ef) {
     }
   }
 }
-var holidayWanderers = new Map([["El Dia De Los Muertos Borrachos", $monsters(_templateObject10$4 || (_templateObject10$4 = _taggedTemplateLiteral(["Novia Cad\xE1ver, Novio Cad\xE1ver, Padre Cad\xE1ver, Persona Inocente Cad\xE1ver"])))], ["Feast of Boris", $monsters(_templateObject11$4 || (_templateObject11$4 = _taggedTemplateLiteral(["Candied Yam Golem, Malevolent Tofurkey, Possessed Can of Cranberry Sauce, Stuffing Golem"])))], ["Talk Like a Pirate Day", $monsters(_templateObject12$4 || (_templateObject12$4 = _taggedTemplateLiteral(["ambulatory pirate, migratory pirate, peripatetic pirate"])))]]);
+var holidayWanderers = new Map([["El Dia De Los Muertos Borrachos", $monsters(_templateObject10$6 || (_templateObject10$6 = _taggedTemplateLiteral(["Novia Cad\xE1ver, Novio Cad\xE1ver, Padre Cad\xE1ver, Persona Inocente Cad\xE1ver"])))], ["Feast of Boris", $monsters(_templateObject11$6 || (_templateObject11$6 = _taggedTemplateLiteral(["Candied Yam Golem, Malevolent Tofurkey, Possessed Can of Cranberry Sauce, Stuffing Golem"])))], ["Talk Like a Pirate Day", $monsters(_templateObject12$6 || (_templateObject12$6 = _taggedTemplateLiteral(["ambulatory pirate, migratory pirate, peripatetic pirate"])))]]);
 /**
  * Get today's holiday wanderers
  *
@@ -2080,14 +2114,42 @@ var holidayWanderers = new Map([["El Dia De Los Muertos Borrachos", $monsters(_t
 function getTodaysHolidayWanderers() {
   return kolmafia.holiday().split("/").flatMap(holiday => holidayWanderers.get(holiday) ?? []);
 }
-new Map([["standing around flexing their muscles and using grip exercisers", $stat(_templateObject13$4 || (_templateObject13$4 = _taggedTemplateLiteral(["Muscle"])))], ["sitting around playing chess and solving complicated-looking logic puzzles", $stat(_templateObject14$4 || (_templateObject14$4 = _taggedTemplateLiteral(["Mysticality"])))], ["all wearing sunglasses and dancing", $stat(_templateObject15$4 || (_templateObject15$4 = _taggedTemplateLiteral(["Moxie"])))]]);
-new Map([["people, all of whom appear to be on fire", $element(_templateObject16$3 || (_templateObject16$3 = _taggedTemplateLiteral(["hot"])))], ["people, surrounded by a cloud of eldritch mist", $element(_templateObject17$3 || (_templateObject17$3 = _taggedTemplateLiteral(["spooky"])))], ["greasy-looking people furtively skulking around", $element(_templateObject18$3 || (_templateObject18$3 = _taggedTemplateLiteral(["sleaze"])))], ["people, surrounded by garbage and clouds of flies", $element(_templateObject19$3 || (_templateObject19$3 = _taggedTemplateLiteral(["stench"])))], ["people, clustered around a group of igloos", $element(_templateObject20$3 || (_templateObject20$3 = _taggedTemplateLiteral(["cold"])))]]);
-new Map([["smoldering bushes on the outskirts of a hedge maze", $element(_templateObject21$2 || (_templateObject21$2 = _taggedTemplateLiteral(["hot"])))], ["creepy-looking black bushes on the outskirts of a hedge maze", $element(_templateObject22$2 || (_templateObject22$2 = _taggedTemplateLiteral(["spooky"])))], ["purplish, greasy-looking hedges", $element(_templateObject23$2 || (_templateObject23$2 = _taggedTemplateLiteral(["sleaze"])))], ["nasty-looking, dripping green bushes on the outskirts of a hedge maze", $element(_templateObject24$2 || (_templateObject24$2 = _taggedTemplateLiteral(["stench"])))], ["frost-rimed bushes on the outskirts of a hedge maze", $element(_templateObject25$2 || (_templateObject25$2 = _taggedTemplateLiteral(["cold"])))]]);
-new Map([["smoke rising from deeper within the maze", $element(_templateObject26$2 || (_templateObject26$2 = _taggedTemplateLiteral(["hot"])))], ["a miasma of eldritch vapors rising from deeper within the maze", $element(_templateObject27$2 || (_templateObject27$2 = _taggedTemplateLiteral(["spooky"])))], ["a greasy purple cloud hanging over the center of the maze", $element(_templateObject28$2 || (_templateObject28$2 = _taggedTemplateLiteral(["sleaze"])))], ["a cloud of green gas hovering over the maze", $element(_templateObject29$2 || (_templateObject29$2 = _taggedTemplateLiteral(["stench"])))], ["wintry mists rising from deeper within the maze", $element(_templateObject30$2 || (_templateObject30$2 = _taggedTemplateLiteral(["cold"])))]]);
-new Map([["with lava slowly oozing out of it", $element(_templateObject31$2 || (_templateObject31$2 = _taggedTemplateLiteral(["hot"])))], ["surrounded by creepy black mist", $element(_templateObject32$2 || (_templateObject32$2 = _taggedTemplateLiteral(["spooky"])))], ["that occasionally vomits out a greasy ball of hair", $element(_templateObject33$2 || (_templateObject33$2 = _taggedTemplateLiteral(["sleaze"])))], ["disgorging a really surprising amount of sewage", $element(_templateObject34$2 || (_templateObject34$2 = _taggedTemplateLiteral(["stench"])))], ["occasionally disgorging a bunch of ice cubes", $element(_templateObject35$2 || (_templateObject35$2 = _taggedTemplateLiteral(["cold"])))]]);
+new Map([["standing around flexing their muscles and using grip exercisers", $stat(_templateObject13$6 || (_templateObject13$6 = _taggedTemplateLiteral(["Muscle"])))], ["sitting around playing chess and solving complicated-looking logic puzzles", $stat(_templateObject14$6 || (_templateObject14$6 = _taggedTemplateLiteral(["Mysticality"])))], ["all wearing sunglasses and dancing", $stat(_templateObject15$5 || (_templateObject15$5 = _taggedTemplateLiteral(["Moxie"])))]]);
+new Map([["people, all of whom appear to be on fire", $element(_templateObject16$4 || (_templateObject16$4 = _taggedTemplateLiteral(["hot"])))], ["people, surrounded by a cloud of eldritch mist", $element(_templateObject17$4 || (_templateObject17$4 = _taggedTemplateLiteral(["spooky"])))], ["greasy-looking people furtively skulking around", $element(_templateObject18$4 || (_templateObject18$4 = _taggedTemplateLiteral(["sleaze"])))], ["people, surrounded by garbage and clouds of flies", $element(_templateObject19$4 || (_templateObject19$4 = _taggedTemplateLiteral(["stench"])))], ["people, clustered around a group of igloos", $element(_templateObject20$4 || (_templateObject20$4 = _taggedTemplateLiteral(["cold"])))]]);
+new Map([["smoldering bushes on the outskirts of a hedge maze", $element(_templateObject21$3 || (_templateObject21$3 = _taggedTemplateLiteral(["hot"])))], ["creepy-looking black bushes on the outskirts of a hedge maze", $element(_templateObject22$3 || (_templateObject22$3 = _taggedTemplateLiteral(["spooky"])))], ["purplish, greasy-looking hedges", $element(_templateObject23$3 || (_templateObject23$3 = _taggedTemplateLiteral(["sleaze"])))], ["nasty-looking, dripping green bushes on the outskirts of a hedge maze", $element(_templateObject24$3 || (_templateObject24$3 = _taggedTemplateLiteral(["stench"])))], ["frost-rimed bushes on the outskirts of a hedge maze", $element(_templateObject25$3 || (_templateObject25$3 = _taggedTemplateLiteral(["cold"])))]]);
+new Map([["smoke rising from deeper within the maze", $element(_templateObject26$3 || (_templateObject26$3 = _taggedTemplateLiteral(["hot"])))], ["a miasma of eldritch vapors rising from deeper within the maze", $element(_templateObject27$3 || (_templateObject27$3 = _taggedTemplateLiteral(["spooky"])))], ["a greasy purple cloud hanging over the center of the maze", $element(_templateObject28$3 || (_templateObject28$3 = _taggedTemplateLiteral(["sleaze"])))], ["a cloud of green gas hovering over the maze", $element(_templateObject29$3 || (_templateObject29$3 = _taggedTemplateLiteral(["stench"])))], ["wintry mists rising from deeper within the maze", $element(_templateObject30$3 || (_templateObject30$3 = _taggedTemplateLiteral(["cold"])))]]);
+new Map([["with lava slowly oozing out of it", $element(_templateObject31$3 || (_templateObject31$3 = _taggedTemplateLiteral(["hot"])))], ["surrounded by creepy black mist", $element(_templateObject32$3 || (_templateObject32$3 = _taggedTemplateLiteral(["spooky"])))], ["that occasionally vomits out a greasy ball of hair", $element(_templateObject33$3 || (_templateObject33$3 = _taggedTemplateLiteral(["sleaze"])))], ["disgorging a really surprising amount of sewage", $element(_templateObject34$3 || (_templateObject34$3 = _taggedTemplateLiteral(["stench"])))], ["occasionally disgorging a bunch of ice cubes", $element(_templateObject35$3 || (_templateObject35$3 = _taggedTemplateLiteral(["cold"])))]]);
+/**
+ * Calculate the total weight of a given familiar, including soup & modifiers
+ * @param familiar The familiar to use--defaults to your current one
+ * @param considerAdjustment Whether to include your `weightAdjustment` in the calculation
+ * @returns The total weight of the given familiar
+ */
+function totalFamiliarWeight() {
+  var familiar = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : kolmafia.myFamiliar();
+  var considerAdjustment = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  return clamp(clamp(kolmafia.familiarWeight(familiar), have$1($effect(_templateObject47$3 || (_templateObject47$3 = _taggedTemplateLiteral(["Fidoxene"])))) ? 20 : 0, Infinity) + familiar.soupWeight + (considerAdjustment ? kolmafia.weightAdjustment() : 0) + (familiar.feasted ? 10 : 0), 1, Infinity);
+}
 var regularFamiliarTags = Object.freeze(["animal", "insect", "haseyes", "haswings", "fast", "bite", "flies", "hashands", "wearsclothes", "organic", "vegetable", "hovers", "edible", "food", "sentient", "cute", "mineral", "polygonal", "object", "undead", "cantalk", "evil", "orb", "spooky", "sleaze", "aquatic", "swims", "isclothes", "phallic", "stench", "hot", "hasbeak", "haslegs", "robot", "technological", "hard", "cold", "hasbones", "hasclaws", "reallyevil", "good", "person", "humanoid", "animatedart", "software", "hasshell", "hasstinger"]);
 new Set(regularFamiliarTags);
-new Map([[$familiar(_templateObject48$2 || (_templateObject48$2 = _taggedTemplateLiteral(["Nursine"]))), ["ult_bearhug"]], [$familiar(_templateObject49$1 || (_templateObject49$1 = _taggedTemplateLiteral(["Caramel"]))), ["ult_sticktreats"]], [$familiar(_templateObject50$1 || (_templateObject50$1 = _taggedTemplateLiteral(["Smashmoth"]))), ["ult_owlstare"]], [$familiar(_templateObject51$1 || (_templateObject51$1 = _taggedTemplateLiteral(["Slotter"]))), ["ult_bloodbath"]], [$familiar(_templateObject52$1 || (_templateObject52$1 = _taggedTemplateLiteral(["Cornbeefadon"]))), ["ult_pepperscorn"]], [$familiar(_templateObject53$1 || (_templateObject53$1 = _taggedTemplateLiteral(["Mu"]))), ["ult_rainbowstorm"]]]);
+new Map([[$familiar(_templateObject48$3 || (_templateObject48$3 = _taggedTemplateLiteral(["Nursine"]))), ["ult_bearhug"]], [$familiar(_templateObject49$2 || (_templateObject49$2 = _taggedTemplateLiteral(["Caramel"]))), ["ult_sticktreats"]], [$familiar(_templateObject50$2 || (_templateObject50$2 = _taggedTemplateLiteral(["Smashmoth"]))), ["ult_owlstare"]], [$familiar(_templateObject51$2 || (_templateObject51$2 = _taggedTemplateLiteral(["Slotter"]))), ["ult_bloodbath"]], [$familiar(_templateObject52$2 || (_templateObject52$2 = _taggedTemplateLiteral(["Cornbeefadon"]))), ["ult_pepperscorn"]], [$familiar(_templateObject53$2 || (_templateObject53$2 = _taggedTemplateLiteral(["Mu"]))), ["ult_rainbowstorm"]]]);
+/**
+ *
+ * @param target The place or Monster you expect to fight; accepts Monster, Location, or map of <Monster, number>
+ * @returns A map of <Monster, number> defining for each Monster how many are present in target location
+ */
+function adventureTargetToWeightedMap(target) {
+  if (target instanceof kolmafia.Monster) return new Map([[target, 1]]);
+  if (target instanceof kolmafia.Location) {
+    return new Map(Object.entries(kolmafia.appearanceRates(target, true)).map(_ref15 => {
+      var _ref16 = _slicedToArray(_ref15, 2),
+        monster = _ref16[0],
+        rate = _ref16[1];
+      return tuple(kolmafia.toMonster(monster), rate / 100);
+    }));
+  }
+  return target;
+}
 
 /** THIS FILE IS AUTOMATICALLY GENERATED. See tools/parseItemSkillNames.ts for more information */
 var overlappingItemNames = ["spider web", "really sticky spider web", "dictionary", "NG", "Cloaca-Cola", "yo-yo", "top", "ball", "kite", "yo", "red potion", "blue potion", "bowling ball", "adder", "red button", "tennis ball", "pile of sand", "mushroom", "deluxe mushroom", "spoon"];
@@ -2875,7 +2937,7 @@ _defineProperty(Macro, "SAVED_MACRO_PROPERTY", "libram_savedMacro");
 _defineProperty(Macro, "cachedMacroIds", new Map());
 _defineProperty(Macro, "cachedAutoAttacks", new Map());
 
-var _templateObject$k, _templateObject2$g, _templateObject3$b, _templateObject4$a, _templateObject5$6, _templateObject6$4, _templateObject7$4, _templateObject8$3, _templateObject9$3, _templateObject0$3, _templateObject1$3, _templateObject10$3, _templateObject11$3, _templateObject12$3, _templateObject13$3, _templateObject14$3, _templateObject15$3, _templateObject16$2, _templateObject17$2, _templateObject18$2, _templateObject19$2, _templateObject20$2, _templateObject21$1, _templateObject22$1, _templateObject23$1, _templateObject24$1, _templateObject25$1, _templateObject26$1, _templateObject27$1, _templateObject28$1, _templateObject29$1, _templateObject30$1, _templateObject31$1, _templateObject32$1, _templateObject33$1, _templateObject34$1, _templateObject35$1, _templateObject36$1, _templateObject37$1, _templateObject38$1, _templateObject39$1, _templateObject40$1, _templateObject41$1, _templateObject42$1, _templateObject43$1, _templateObject44$1, _templateObject45$1, _templateObject46$1, _templateObject47$1, _templateObject48$1;
+var _templateObject$o, _templateObject2$j, _templateObject3$e, _templateObject4$d, _templateObject5$8, _templateObject6$6, _templateObject7$6, _templateObject8$5, _templateObject9$5, _templateObject0$5, _templateObject1$5, _templateObject10$5, _templateObject11$5, _templateObject12$5, _templateObject13$5, _templateObject14$5, _templateObject15$4, _templateObject16$3, _templateObject17$3, _templateObject18$3, _templateObject19$3, _templateObject20$3, _templateObject21$2, _templateObject22$2, _templateObject23$2, _templateObject24$2, _templateObject25$2, _templateObject26$2, _templateObject27$2, _templateObject28$2, _templateObject29$2, _templateObject30$2, _templateObject31$2, _templateObject32$2, _templateObject33$2, _templateObject34$2, _templateObject35$2, _templateObject36$2, _templateObject37$2, _templateObject38$2, _templateObject39$2, _templateObject40$2, _templateObject41$2, _templateObject42$2, _templateObject43$2, _templateObject44$2, _templateObject45$2, _templateObject46$2, _templateObject47$2, _templateObject48$2;
 function toMaximizerName(_ref) {
   var name = _ref.name,
     id = _ref.id;
@@ -2921,13 +2983,13 @@ var defaultMaximizeOptions = {
 };
 var modeableCommands$1 = ["backupcamera", "umbrella", "snowsuit", "edpiece", "retrocape", "parka", "jillcandle"];
 var modeableItems = {
-  backupcamera: $item(_templateObject$k || (_templateObject$k = _taggedTemplateLiteral(["backup camera"]))),
-  umbrella: $item(_templateObject2$g || (_templateObject2$g = _taggedTemplateLiteral(["unbreakable umbrella"]))),
-  snowsuit: $item(_templateObject3$b || (_templateObject3$b = _taggedTemplateLiteral(["Snow Suit"]))),
-  edpiece: $item(_templateObject4$a || (_templateObject4$a = _taggedTemplateLiteral(["The Crown of Ed the Undying"]))),
-  retrocape: $item(_templateObject5$6 || (_templateObject5$6 = _taggedTemplateLiteral(["unwrapped knock-off retro superhero cape"]))),
-  parka: $item(_templateObject6$4 || (_templateObject6$4 = _taggedTemplateLiteral(["Jurassic Parka"]))),
-  jillcandle: $item(_templateObject7$4 || (_templateObject7$4 = _taggedTemplateLiteral(["LED candle"])))
+  backupcamera: $item(_templateObject$o || (_templateObject$o = _taggedTemplateLiteral(["backup camera"]))),
+  umbrella: $item(_templateObject2$j || (_templateObject2$j = _taggedTemplateLiteral(["unbreakable umbrella"]))),
+  snowsuit: $item(_templateObject3$e || (_templateObject3$e = _taggedTemplateLiteral(["Snow Suit"]))),
+  edpiece: $item(_templateObject4$d || (_templateObject4$d = _taggedTemplateLiteral(["The Crown of Ed the Undying"]))),
+  retrocape: $item(_templateObject5$8 || (_templateObject5$8 = _taggedTemplateLiteral(["unwrapped knock-off retro superhero cape"]))),
+  parka: $item(_templateObject6$6 || (_templateObject6$6 = _taggedTemplateLiteral(["Jurassic Parka"]))),
+  jillcandle: $item(_templateObject7$6 || (_templateObject7$6 = _taggedTemplateLiteral(["LED candle"])))
 };
 var modeableState = {
   backupcamera: () => kolmafia.getProperty("backupCameraMode"),
@@ -2985,7 +3047,7 @@ function applyModes(modes) {
   }
 }
 // Subset of slots that are valid for caching.
-var cachedSlots = $slots(_templateObject8$3 || (_templateObject8$3 = _taggedTemplateLiteral(["hat, weapon, off-hand, back, shirt, pants, acc1, acc2, acc3, familiar"])));
+var cachedSlots = $slots(_templateObject8$5 || (_templateObject8$5 = _taggedTemplateLiteral(["hat, weapon, off-hand, back, shirt, pants, acc1, acc2, acc3, familiar"])));
 var CacheEntry = /*#__PURE__*/_createClass(function CacheEntry(equipment, rider, familiar, canEquipItemCount, modes) {
   _classCallCheck(this, CacheEntry);
   _defineProperty(this, "equipment", void 0);
@@ -3083,7 +3145,7 @@ var cachedCanEquipItemCount = 0;
  * @returns The count of unique items.
  */
 function canEquipItemCount() {
-  var stats = $stats(_templateObject9$3 || (_templateObject9$3 = _taggedTemplateLiteral(["Muscle, Mysticality, Moxie"]))).map(stat => Math.min(kolmafia.myBasestat(stat), 300));
+  var stats = $stats(_templateObject9$5 || (_templateObject9$5 = _taggedTemplateLiteral(["Muscle, Mysticality, Moxie"]))).map(stat => Math.min(kolmafia.myBasestat(stat), 300));
   if (stats.every((value, index) => value === cachedStats[index])) {
     return cachedCanEquipItemCount;
   }
@@ -3125,8 +3187,8 @@ function applyCached(entry, options) {
     if (!kolmafia.isWearingOutfit(outfitName)) {
       kolmafia.outfit(outfitName);
     }
-    var familiarEquip = entry.equipment.get($slot(_templateObject0$3 || (_templateObject0$3 = _taggedTemplateLiteral(["familiar"]))));
-    if (familiarEquip) kolmafia.equip($slot(_templateObject1$3 || (_templateObject1$3 = _taggedTemplateLiteral(["familiar"]))), familiarEquip);
+    var familiarEquip = entry.equipment.get($slot(_templateObject0$5 || (_templateObject0$5 = _taggedTemplateLiteral(["familiar"]))));
+    if (familiarEquip) kolmafia.equip($slot(_templateObject1$5 || (_templateObject1$5 = _taggedTemplateLiteral(["familiar"]))), familiarEquip);
   } else {
     var _iterator3 = _createForOfIteratorHelper(entry.equipment),
       _step3;
@@ -3150,15 +3212,15 @@ function applyCached(entry, options) {
       saveOutfit(_outfitName);
     }
   }
-  if (kolmafia.equippedAmount($item(_templateObject10$3 || (_templateObject10$3 = _taggedTemplateLiteral(["Crown of Thrones"])))) > 0 && entry.rider.get($item(_templateObject11$3 || (_templateObject11$3 = _taggedTemplateLiteral(["Crown of Thrones"]))))) {
-    kolmafia.enthroneFamiliar(entry.rider.get($item(_templateObject12$3 || (_templateObject12$3 = _taggedTemplateLiteral(["Crown of Thrones"])))) || $familiar.none);
+  if (kolmafia.equippedAmount($item(_templateObject10$5 || (_templateObject10$5 = _taggedTemplateLiteral(["Crown of Thrones"])))) > 0 && entry.rider.get($item(_templateObject11$5 || (_templateObject11$5 = _taggedTemplateLiteral(["Crown of Thrones"]))))) {
+    kolmafia.enthroneFamiliar(entry.rider.get($item(_templateObject12$5 || (_templateObject12$5 = _taggedTemplateLiteral(["Crown of Thrones"])))) || $familiar.none);
   }
-  if (kolmafia.equippedAmount($item(_templateObject13$3 || (_templateObject13$3 = _taggedTemplateLiteral(["Buddy Bjorn"])))) > 0 && entry.rider.get($item(_templateObject14$3 || (_templateObject14$3 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) {
-    kolmafia.bjornifyFamiliar(entry.rider.get($item(_templateObject15$3 || (_templateObject15$3 = _taggedTemplateLiteral(["Buddy Bjorn"])))) || $familiar.none);
+  if (kolmafia.equippedAmount($item(_templateObject13$5 || (_templateObject13$5 = _taggedTemplateLiteral(["Buddy Bjorn"])))) > 0 && entry.rider.get($item(_templateObject14$5 || (_templateObject14$5 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) {
+    kolmafia.bjornifyFamiliar(entry.rider.get($item(_templateObject15$4 || (_templateObject15$4 = _taggedTemplateLiteral(["Buddy Bjorn"])))) || $familiar.none);
   }
   applyModes(_objectSpread2(_objectSpread2({}, entry.modes), options.modes));
 }
-var slotStructure = [$slots(_templateObject16$2 || (_templateObject16$2 = _taggedTemplateLiteral(["hat"]))), $slots(_templateObject17$2 || (_templateObject17$2 = _taggedTemplateLiteral(["back"]))), $slots(_templateObject18$2 || (_templateObject18$2 = _taggedTemplateLiteral(["shirt"]))), $slots(_templateObject19$2 || (_templateObject19$2 = _taggedTemplateLiteral(["weapon, off-hand"]))), $slots(_templateObject20$2 || (_templateObject20$2 = _taggedTemplateLiteral(["pants"]))), $slots(_templateObject21$1 || (_templateObject21$1 = _taggedTemplateLiteral(["acc1, acc2, acc3"]))), $slots(_templateObject22$1 || (_templateObject22$1 = _taggedTemplateLiteral(["familiar"])))];
+var slotStructure = [$slots(_templateObject16$3 || (_templateObject16$3 = _taggedTemplateLiteral(["hat"]))), $slots(_templateObject17$3 || (_templateObject17$3 = _taggedTemplateLiteral(["back"]))), $slots(_templateObject18$3 || (_templateObject18$3 = _taggedTemplateLiteral(["shirt"]))), $slots(_templateObject19$3 || (_templateObject19$3 = _taggedTemplateLiteral(["weapon, off-hand"]))), $slots(_templateObject20$3 || (_templateObject20$3 = _taggedTemplateLiteral(["pants"]))), $slots(_templateObject21$2 || (_templateObject21$2 = _taggedTemplateLiteral(["acc1, acc2, acc3"]))), $slots(_templateObject22$2 || (_templateObject22$2 = _taggedTemplateLiteral(["familiar"])))];
 /**
  * Verifies that a CacheEntry was applied successfully.
  *
@@ -3201,18 +3263,18 @@ function verifyCached(entry) {
   } finally {
     _iterator4.f();
   }
-  if (kolmafia.equippedAmount($item(_templateObject23$1 || (_templateObject23$1 = _taggedTemplateLiteral(["Crown of Thrones"])))) > 0 && entry.rider.get($item(_templateObject24$1 || (_templateObject24$1 = _taggedTemplateLiteral(["Crown of Thrones"]))))) {
-    if (entry.rider.get($item(_templateObject25$1 || (_templateObject25$1 = _taggedTemplateLiteral(["Crown of Thrones"])))) !== kolmafia.myEnthronedFamiliar()) {
+  if (kolmafia.equippedAmount($item(_templateObject23$2 || (_templateObject23$2 = _taggedTemplateLiteral(["Crown of Thrones"])))) > 0 && entry.rider.get($item(_templateObject24$2 || (_templateObject24$2 = _taggedTemplateLiteral(["Crown of Thrones"]))))) {
+    if (entry.rider.get($item(_templateObject25$2 || (_templateObject25$2 = _taggedTemplateLiteral(["Crown of Thrones"])))) !== kolmafia.myEnthronedFamiliar()) {
       if (warn) {
-        logger.warning("Failed to apply ".concat(entry.rider.get($item(_templateObject26$1 || (_templateObject26$1 = _taggedTemplateLiteral(["Crown of Thrones"])))), " in ").concat($item(_templateObject27$1 || (_templateObject27$1 = _taggedTemplateLiteral(["Crown of Thrones"]))), "."));
+        logger.warning("Failed to apply ".concat(entry.rider.get($item(_templateObject26$2 || (_templateObject26$2 = _taggedTemplateLiteral(["Crown of Thrones"])))), " in ").concat($item(_templateObject27$2 || (_templateObject27$2 = _taggedTemplateLiteral(["Crown of Thrones"]))), "."));
       }
       success = false;
     }
   }
-  if (kolmafia.equippedAmount($item(_templateObject28$1 || (_templateObject28$1 = _taggedTemplateLiteral(["Buddy Bjorn"])))) > 0 && entry.rider.get($item(_templateObject29$1 || (_templateObject29$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) {
-    if (entry.rider.get($item(_templateObject30$1 || (_templateObject30$1 = _taggedTemplateLiteral(["Buddy Bjorn"])))) !== kolmafia.myBjornedFamiliar()) {
+  if (kolmafia.equippedAmount($item(_templateObject28$2 || (_templateObject28$2 = _taggedTemplateLiteral(["Buddy Bjorn"])))) > 0 && entry.rider.get($item(_templateObject29$2 || (_templateObject29$2 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) {
+    if (entry.rider.get($item(_templateObject30$2 || (_templateObject30$2 = _taggedTemplateLiteral(["Buddy Bjorn"])))) !== kolmafia.myBjornedFamiliar()) {
       if (warn) {
-        logger.warning("Failed to apply".concat(entry.rider.get($item(_templateObject31$1 || (_templateObject31$1 = _taggedTemplateLiteral(["Buddy Bjorn"])))), " in ").concat($item(_templateObject32$1 || (_templateObject32$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))), "."));
+        logger.warning("Failed to apply".concat(entry.rider.get($item(_templateObject31$2 || (_templateObject31$2 = _taggedTemplateLiteral(["Buddy Bjorn"])))), " in ").concat($item(_templateObject32$2 || (_templateObject32$2 = _taggedTemplateLiteral(["Buddy Bjorn"]))), "."));
       }
       success = false;
     }
@@ -3240,14 +3302,14 @@ function saveCached(cacheKey, options) {
   } finally {
     _iterator5.f();
   }
-  if (kolmafia.equippedAmount($item(_templateObject33$1 || (_templateObject33$1 = _taggedTemplateLiteral(["card sleeve"])))) > 0) {
-    equipment.set($slot(_templateObject34$1 || (_templateObject34$1 = _taggedTemplateLiteral(["card-sleeve"]))), kolmafia.equippedItem($slot(_templateObject35$1 || (_templateObject35$1 = _taggedTemplateLiteral(["card-sleeve"])))));
+  if (kolmafia.equippedAmount($item(_templateObject33$2 || (_templateObject33$2 = _taggedTemplateLiteral(["card sleeve"])))) > 0) {
+    equipment.set($slot(_templateObject34$2 || (_templateObject34$2 = _taggedTemplateLiteral(["card-sleeve"]))), kolmafia.equippedItem($slot(_templateObject35$2 || (_templateObject35$2 = _taggedTemplateLiteral(["card-sleeve"])))));
   }
-  if (kolmafia.equippedAmount($item(_templateObject36$1 || (_templateObject36$1 = _taggedTemplateLiteral(["Crown of Thrones"])))) > 0) {
-    rider.set($item(_templateObject37$1 || (_templateObject37$1 = _taggedTemplateLiteral(["Crown of Thrones"]))), kolmafia.myEnthronedFamiliar());
+  if (kolmafia.equippedAmount($item(_templateObject36$2 || (_templateObject36$2 = _taggedTemplateLiteral(["Crown of Thrones"])))) > 0) {
+    rider.set($item(_templateObject37$2 || (_templateObject37$2 = _taggedTemplateLiteral(["Crown of Thrones"]))), kolmafia.myEnthronedFamiliar());
   }
-  if (kolmafia.equippedAmount($item(_templateObject38$1 || (_templateObject38$1 = _taggedTemplateLiteral(["Buddy Bjorn"])))) > 0) {
-    rider.set($item(_templateObject39$1 || (_templateObject39$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))), kolmafia.myBjornedFamiliar());
+  if (kolmafia.equippedAmount($item(_templateObject38$2 || (_templateObject38$2 = _taggedTemplateLiteral(["Buddy Bjorn"])))) > 0) {
+    rider.set($item(_templateObject39$2 || (_templateObject39$2 = _taggedTemplateLiteral(["Buddy Bjorn"]))), kolmafia.myBjornedFamiliar());
   }
   if (options.preventSlot && options.preventSlot.length > 0) {
     var _iterator6 = _createForOfIteratorHelper(options.preventSlot),
@@ -3262,11 +3324,11 @@ function saveCached(cacheKey, options) {
     } finally {
       _iterator6.f();
     }
-    if (options.preventSlot.includes($slot(_templateObject40$1 || (_templateObject40$1 = _taggedTemplateLiteral(["buddy-bjorn"]))))) {
-      rider["delete"]($item(_templateObject41$1 || (_templateObject41$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))));
+    if (options.preventSlot.includes($slot(_templateObject40$2 || (_templateObject40$2 = _taggedTemplateLiteral(["buddy-bjorn"]))))) {
+      rider["delete"]($item(_templateObject41$2 || (_templateObject41$2 = _taggedTemplateLiteral(["Buddy Bjorn"]))));
     }
-    if (options.preventSlot.includes($slot(_templateObject42$1 || (_templateObject42$1 = _taggedTemplateLiteral(["crown-of-thrones"]))))) {
-      rider["delete"]($item(_templateObject43$1 || (_templateObject43$1 = _taggedTemplateLiteral(["Crown of Thrones"]))));
+    if (options.preventSlot.includes($slot(_templateObject42$2 || (_templateObject42$2 = _taggedTemplateLiteral(["crown-of-thrones"]))))) {
+      rider["delete"]($item(_templateObject43$2 || (_templateObject43$2 = _taggedTemplateLiteral(["Crown of Thrones"]))));
     }
   }
   if (options.onlySlot && options.onlySlot.length > 0) {
@@ -3284,11 +3346,11 @@ function saveCached(cacheKey, options) {
     } finally {
       _iterator7.f();
     }
-    if (!options.onlySlot.includes($slot(_templateObject44$1 || (_templateObject44$1 = _taggedTemplateLiteral(["buddy-bjorn"]))))) {
-      rider["delete"]($item(_templateObject45$1 || (_templateObject45$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))));
+    if (!options.onlySlot.includes($slot(_templateObject44$2 || (_templateObject44$2 = _taggedTemplateLiteral(["buddy-bjorn"]))))) {
+      rider["delete"]($item(_templateObject45$2 || (_templateObject45$2 = _taggedTemplateLiteral(["Buddy Bjorn"]))));
     }
-    if (!options.onlySlot.includes($slot(_templateObject46$1 || (_templateObject46$1 = _taggedTemplateLiteral(["crown-of-thrones"]))))) {
-      rider["delete"]($item(_templateObject47$1 || (_templateObject47$1 = _taggedTemplateLiteral(["Crown of Thrones"]))));
+    if (!options.onlySlot.includes($slot(_templateObject46$2 || (_templateObject46$2 = _taggedTemplateLiteral(["crown-of-thrones"]))))) {
+      rider["delete"]($item(_templateObject47$2 || (_templateObject47$2 = _taggedTemplateLiteral(["Crown of Thrones"]))));
     }
   }
   var entry = new CacheEntry(equipment, rider, kolmafia.myFamiliar(), canEquipItemCount(), _objectSpread2(_objectSpread2({}, getCurrentModes$1()), options.modes));
@@ -3333,7 +3395,7 @@ function maximizeCached(objectives) {
   }).sort())))).join(", ");
   // Items equipped in slots not touched by the maximizer must be in the cache key
   var untouchedSlots = cachedSlots.filter(slot => preventSlot.includes(slot) || onlySlot.length > 0 && !onlySlot.includes(slot));
-  var cacheKey = [objective].concat(_toConsumableArray(untouchedSlots.map(slot => "".concat(slot, ":").concat(kolmafia.equippedItem(slot))).sort()), [have($effect(_templateObject48$1 || (_templateObject48$1 = _taggedTemplateLiteral(["Offhand Remarkable"])))), options.updateOnLocationChange && kolmafia.myLocation()]).join("; ");
+  var cacheKey = [objective].concat(_toConsumableArray(untouchedSlots.map(slot => "".concat(slot, ":").concat(kolmafia.equippedItem(slot))).sort()), [have$1($effect(_templateObject48$2 || (_templateObject48$2 = _taggedTemplateLiteral(["Offhand Remarkable"])))), options.updateOnLocationChange && kolmafia.myLocation()]).join("; ");
   var cacheEntry = checkCache(cacheKey, fullOptions);
   if (cacheEntry && !forceUpdate) {
     if (verifyCached(cacheEntry, false)) return true;
@@ -3447,6 +3509,36 @@ var Requirement = /*#__PURE__*/function () {
     }
   }]);
 }();
+
+var _templateObject$n, _templateObject2$i, _templateObject3$d, _templateObject4$c, _templateObject5$7, _templateObject6$5, _templateObject7$5, _templateObject8$4, _templateObject9$4, _templateObject0$4, _templateObject1$4, _templateObject10$4, _templateObject11$4, _templateObject12$4, _templateObject13$4, _templateObject14$4;
+var BONE_PHYLA = new Map([[$phylum(_templateObject$n || (_templateObject$n = _taggedTemplateLiteral(["beast"]))), 0.3], [$phylum(_templateObject2$i || (_templateObject2$i = _taggedTemplateLiteral(["bug"]))), 0.05], [$phylum(_templateObject3$d || (_templateObject3$d = _taggedTemplateLiteral(["construct"]))), 0.1], [$phylum(_templateObject4$c || (_templateObject4$c = _taggedTemplateLiteral(["demon"]))), 0.4], [$phylum(_templateObject5$7 || (_templateObject5$7 = _taggedTemplateLiteral(["elf"]))), 0.5], [$phylum(_templateObject6$5 || (_templateObject6$5 = _taggedTemplateLiteral(["fish"]))), 0.15], [$phylum(_templateObject7$5 || (_templateObject7$5 = _taggedTemplateLiteral(["goblin"]))), 0.4], [$phylum(_templateObject8$4 || (_templateObject8$4 = _taggedTemplateLiteral(["hobo"]))), 0.5], [$phylum(_templateObject9$4 || (_templateObject9$4 = _taggedTemplateLiteral(["humanoid"]))), 0.4], [$phylum(_templateObject0$4 || (_templateObject0$4 = _taggedTemplateLiteral(["orc"]))), 0.7], [$phylum(_templateObject1$4 || (_templateObject1$4 = _taggedTemplateLiteral(["penguin"]))), 0.2], [$phylum(_templateObject10$4 || (_templateObject10$4 = _taggedTemplateLiteral(["pirate"]))), 0.7], [$phylum(_templateObject11$4 || (_templateObject11$4 = _taggedTemplateLiteral(["dude"]))), 0.5], [$phylum(_templateObject12$4 || (_templateObject12$4 = _taggedTemplateLiteral(["undead"]))), 0.3], [$phylum(_templateObject13$4 || (_templateObject13$4 = _taggedTemplateLiteral(["weird"]))), 0.2]]);
+/**
+ * @returns Whether or not you have the Skeleton of Crimbo Past.
+ */
+function have() {
+  return have$1($familiar(_templateObject14$4 || (_templateObject14$4 = _taggedTemplateLiteral(["Skeleton of Crimbo Past"]))));
+}
+/**
+ * @param target The target you expect to fight; accepts Monster, Location, or map of <Monster, number>
+ * @returns The odds of getting a knucklebone drop
+ */
+function expectedBones(target) {
+  if (!have()) return 0;
+  if (get("_knuckleboneDrops") >= 100) return 0;
+  if (target instanceof kolmafia.Location) {
+    return expectedBones(adventureTargetToWeightedMap(target));
+  }
+  if (target instanceof Map) {
+    return sum(_toConsumableArray(target.entries()), _ref => {
+      var _ref2 = _slicedToArray(_ref, 2),
+        monster = _ref2[0],
+        rate = _ref2[1];
+      return rate * expectedBones(monster);
+    });
+  }
+  if (target.attributes.includes("SKELETON")) return 0.9;
+  return BONE_PHYLA.get(target.phylum) ?? 0;
+}
 
 /**
  * The strategy to use for combat for a task, which indicates what to do
@@ -3968,7 +4060,7 @@ var CombatResources = /*#__PURE__*/function () {
   }]);
 }();
 
-var _templateObject$j, _templateObject2$f, _templateObject3$a, _templateObject4$9, _templateObject5$5, _templateObject6$3, _templateObject7$3, _templateObject8$2, _templateObject9$2, _templateObject0$2, _templateObject1$2, _templateObject10$2, _templateObject11$2, _templateObject12$2, _templateObject13$2, _templateObject14$2, _templateObject15$2, _templateObject16$1, _templateObject17$1, _templateObject18$1, _templateObject19$1, _templateObject20$1, _templateObject21, _templateObject22, _templateObject23, _templateObject24, _templateObject25, _templateObject26, _templateObject27, _templateObject28, _templateObject29, _templateObject30, _templateObject31, _templateObject32, _templateObject33, _templateObject34, _templateObject35, _templateObject36, _templateObject37, _templateObject38, _templateObject39, _templateObject40, _templateObject41, _templateObject42, _templateObject43, _templateObject44, _templateObject45, _templateObject46, _templateObject47, _templateObject48, _templateObject49, _templateObject50, _templateObject51, _templateObject52, _templateObject53, _templateObject54, _templateObject55, _templateObject56, _templateObject57, _templateObject58, _templateObject59, _templateObject60, _templateObject61, _templateObject62, _templateObject63, _templateObject64, _templateObject65, _templateObject66, _templateObject67, _templateObject68, _templateObject69, _templateObject70, _templateObject71, _templateObject72, _templateObject73, _templateObject74, _templateObject75, _templateObject76, _templateObject77, _templateObject78, _templateObject79, _templateObject80;
+var _templateObject$m, _templateObject2$h, _templateObject3$c, _templateObject4$b, _templateObject5$6, _templateObject6$4, _templateObject7$4, _templateObject8$3, _templateObject9$3, _templateObject0$3, _templateObject1$3, _templateObject10$3, _templateObject11$3, _templateObject12$3, _templateObject13$3, _templateObject14$3, _templateObject15$3, _templateObject16$2, _templateObject17$2, _templateObject18$2, _templateObject19$2, _templateObject20$2, _templateObject21$1, _templateObject22$1, _templateObject23$1, _templateObject24$1, _templateObject25$1, _templateObject26$1, _templateObject27$1, _templateObject28$1, _templateObject29$1, _templateObject30$1, _templateObject31$1, _templateObject32$1, _templateObject33$1, _templateObject34$1, _templateObject35$1, _templateObject36$1, _templateObject37$1, _templateObject38$1, _templateObject39$1, _templateObject40$1, _templateObject41$1, _templateObject42$1, _templateObject43$1, _templateObject44$1, _templateObject45$1, _templateObject46$1, _templateObject47$1, _templateObject48$1, _templateObject49$1, _templateObject50$1, _templateObject51$1, _templateObject52$1, _templateObject53$1, _templateObject54$1, _templateObject55$1, _templateObject56$1, _templateObject57$1, _templateObject58$1, _templateObject59$1, _templateObject60$1, _templateObject61$1, _templateObject62$1, _templateObject63$1, _templateObject64$1, _templateObject65$1, _templateObject66$1, _templateObject67$1, _templateObject68$1, _templateObject69$1, _templateObject70$1, _templateObject71$1, _templateObject72$1, _templateObject73$1, _templateObject74$1, _templateObject75$1, _templateObject76$1, _templateObject77$1, _templateObject78$1, _templateObject79, _templateObject80;
 var FORCE_REFRESH_REQUIREMENT = new Requirement([], {
   forceUpdate: true
 });
@@ -4005,7 +4097,7 @@ var Outfit = /*#__PURE__*/function () {
     value: function isAvailable(item) {
       var _a;
       if ((_a = this.avoid) === null || _a === void 0 ? void 0 : _a.includes(item)) return false;
-      if (!have(item, this.equippedAmount(item) + 1)) return false;
+      if (!have$1(item, this.equippedAmount(item) + 1)) return false;
       if (kolmafia.booleanModifier(item, "Single Equip") && this.equippedAmount(item) > 0) return false;
       return true;
     }
@@ -4030,35 +4122,35 @@ var Outfit = /*#__PURE__*/function () {
   }, {
     key: "equipNonAccessory",
     value: function equipNonAccessory(item, slot) {
-      if ($slots(_templateObject$j || (_templateObject$j = _taggedTemplateLiteral(["acc1, acc2, acc3"]))).includes(kolmafia.toSlot(item))) return false;
+      if ($slots(_templateObject$m || (_templateObject$m = _taggedTemplateLiteral(["acc1, acc2, acc3"]))).includes(kolmafia.toSlot(item))) return false;
       if (slot !== undefined && slot !== kolmafia.toSlot(item)) return false;
       if (this.equips.has(kolmafia.toSlot(item))) return false;
       switch (kolmafia.toSlot(item)) {
-        case $slot(_templateObject2$f || (_templateObject2$f = _taggedTemplateLiteral(["off-hand"]))):
-          if (this.equips.has($slot(_templateObject3$a || (_templateObject3$a = _taggedTemplateLiteral(["weapon"])))) && weaponHands(this.equips.get($slot(_templateObject4$9 || (_templateObject4$9 = _taggedTemplateLiteral(["weapon"]))))) !== 1) {
+        case $slot(_templateObject2$h || (_templateObject2$h = _taggedTemplateLiteral(["off-hand"]))):
+          if (this.equips.has($slot(_templateObject3$c || (_templateObject3$c = _taggedTemplateLiteral(["weapon"])))) && weaponHands(this.equips.get($slot(_templateObject4$b || (_templateObject4$b = _taggedTemplateLiteral(["weapon"]))))) !== 1) {
             return false;
           }
           break;
-        case $slot(_templateObject5$5 || (_templateObject5$5 = _taggedTemplateLiteral(["familiar"]))):
+        case $slot(_templateObject5$6 || (_templateObject5$6 = _taggedTemplateLiteral(["familiar"]))):
           if (this.familiar !== undefined && !kolmafia.canEquip(this.familiar, item)) return false;
           break;
-        case $slot(_templateObject6$3 || (_templateObject6$3 = _taggedTemplateLiteral(["weapon"]))):
-          if (!weaponsCompatible(item, this.equips.get($slot(_templateObject7$3 || (_templateObject7$3 = _taggedTemplateLiteral(["off-hand"])))))) return false;
+        case $slot(_templateObject6$4 || (_templateObject6$4 = _taggedTemplateLiteral(["weapon"]))):
+          if (!weaponsCompatible(item, this.equips.get($slot(_templateObject7$4 || (_templateObject7$4 = _taggedTemplateLiteral(["off-hand"])))))) return false;
           break;
       }
-      if (kolmafia.toSlot(item) !== $slot(_templateObject8$2 || (_templateObject8$2 = _taggedTemplateLiteral(["familiar"]))) && !kolmafia.canEquip(item)) return false;
+      if (kolmafia.toSlot(item) !== $slot(_templateObject8$3 || (_templateObject8$3 = _taggedTemplateLiteral(["familiar"]))) && !kolmafia.canEquip(item)) return false;
       this.equips.set(kolmafia.toSlot(item), item);
       return true;
     }
   }, {
     key: "equipAccessory",
     value: function equipAccessory(item, slot) {
-      if (![undefined].concat(_toConsumableArray($slots(_templateObject9$2 || (_templateObject9$2 = _taggedTemplateLiteral(["acc1, acc2, acc3"]))))).includes(slot)) return false;
-      if (kolmafia.toSlot(item) !== $slot(_templateObject0$2 || (_templateObject0$2 = _taggedTemplateLiteral(["acc1"])))) return false;
+      if (![undefined].concat(_toConsumableArray($slots(_templateObject9$3 || (_templateObject9$3 = _taggedTemplateLiteral(["acc1, acc2, acc3"]))))).includes(slot)) return false;
+      if (kolmafia.toSlot(item) !== $slot(_templateObject0$3 || (_templateObject0$3 = _taggedTemplateLiteral(["acc1"])))) return false;
       if (!kolmafia.canEquip(item)) return false;
       if (slot === undefined) {
         // We don't care which of the accessory slots we equip in
-        var empty = $slots(_templateObject1$2 || (_templateObject1$2 = _taggedTemplateLiteral(["acc1, acc2, acc3"]))).find(s => !this.equips.has(s));
+        var empty = $slots(_templateObject1$3 || (_templateObject1$3 = _taggedTemplateLiteral(["acc1, acc2, acc3"]))).find(s => !this.equips.has(s));
         if (empty === undefined) return false;
         this.equips.set(empty, item);
       } else {
@@ -4070,31 +4162,31 @@ var Outfit = /*#__PURE__*/function () {
   }, {
     key: "equipUsingDualWield",
     value: function equipUsingDualWield(item, slot) {
-      if (![undefined, $slot(_templateObject10$2 || (_templateObject10$2 = _taggedTemplateLiteral(["off-hand"])))].includes(slot)) return false;
-      if (kolmafia.toSlot(item) !== $slot(_templateObject11$2 || (_templateObject11$2 = _taggedTemplateLiteral(["weapon"])))) return false;
-      if (this.equips.has($slot(_templateObject12$2 || (_templateObject12$2 = _taggedTemplateLiteral(["weapon"])))) && weaponHands(this.equips.get($slot(_templateObject13$2 || (_templateObject13$2 = _taggedTemplateLiteral(["weapon"]))))) !== 1) {
+      if (![undefined, $slot(_templateObject10$3 || (_templateObject10$3 = _taggedTemplateLiteral(["off-hand"])))].includes(slot)) return false;
+      if (kolmafia.toSlot(item) !== $slot(_templateObject11$3 || (_templateObject11$3 = _taggedTemplateLiteral(["weapon"])))) return false;
+      if (this.equips.has($slot(_templateObject12$3 || (_templateObject12$3 = _taggedTemplateLiteral(["weapon"])))) && weaponHands(this.equips.get($slot(_templateObject13$3 || (_templateObject13$3 = _taggedTemplateLiteral(["weapon"]))))) !== 1) {
         return false;
       }
-      if (this.equips.has($slot(_templateObject14$2 || (_templateObject14$2 = _taggedTemplateLiteral(["off-hand"]))))) return false;
-      if (!have($skill(_templateObject15$2 || (_templateObject15$2 = _taggedTemplateLiteral(["Double-Fisted Skull Smashing"]))))) return false;
+      if (this.equips.has($slot(_templateObject14$3 || (_templateObject14$3 = _taggedTemplateLiteral(["off-hand"]))))) return false;
+      if (!have$1($skill(_templateObject15$3 || (_templateObject15$3 = _taggedTemplateLiteral(["Double-Fisted Skull Smashing"]))))) return false;
       if (weaponHands(item) !== 1) return false;
       if (!kolmafia.canEquip(item)) return false;
-      if (!weaponsCompatible(this.equips.get($slot(_templateObject16$1 || (_templateObject16$1 = _taggedTemplateLiteral(["weapon"])))), item)) return false;
-      this.equips.set($slot(_templateObject17$1 || (_templateObject17$1 = _taggedTemplateLiteral(["off-hand"]))), item);
+      if (!weaponsCompatible(this.equips.get($slot(_templateObject16$2 || (_templateObject16$2 = _taggedTemplateLiteral(["weapon"])))), item)) return false;
+      this.equips.set($slot(_templateObject17$2 || (_templateObject17$2 = _taggedTemplateLiteral(["off-hand"]))), item);
       return true;
     }
   }, {
     key: "getHoldingFamiliar",
     value: function getHoldingFamiliar(item) {
       switch (kolmafia.toSlot(item)) {
-        case $slot(_templateObject18$1 || (_templateObject18$1 = _taggedTemplateLiteral(["weapon"]))):
-          return $familiar(_templateObject19$1 || (_templateObject19$1 = _taggedTemplateLiteral(["Disembodied Hand"])));
-        case $slot(_templateObject20$1 || (_templateObject20$1 = _taggedTemplateLiteral(["off-hand"]))):
-          return $familiar(_templateObject21 || (_templateObject21 = _taggedTemplateLiteral(["Left-Hand Man"])));
-        case $slot(_templateObject22 || (_templateObject22 = _taggedTemplateLiteral(["pants"]))):
-          return $familiar(_templateObject23 || (_templateObject23 = _taggedTemplateLiteral(["Fancypants Scarecrow"])));
-        case $slot(_templateObject24 || (_templateObject24 = _taggedTemplateLiteral(["hat"]))):
-          return $familiar(_templateObject25 || (_templateObject25 = _taggedTemplateLiteral(["Mad Hatrack"])));
+        case $slot(_templateObject18$2 || (_templateObject18$2 = _taggedTemplateLiteral(["weapon"]))):
+          return $familiar(_templateObject19$2 || (_templateObject19$2 = _taggedTemplateLiteral(["Disembodied Hand"])));
+        case $slot(_templateObject20$2 || (_templateObject20$2 = _taggedTemplateLiteral(["off-hand"]))):
+          return $familiar(_templateObject21$1 || (_templateObject21$1 = _taggedTemplateLiteral(["Left-Hand Man"])));
+        case $slot(_templateObject22$1 || (_templateObject22$1 = _taggedTemplateLiteral(["pants"]))):
+          return $familiar(_templateObject23$1 || (_templateObject23$1 = _taggedTemplateLiteral(["Fancypants Scarecrow"])));
+        case $slot(_templateObject24$1 || (_templateObject24$1 = _taggedTemplateLiteral(["hat"]))):
+          return $familiar(_templateObject25$1 || (_templateObject25$1 = _taggedTemplateLiteral(["Mad Hatrack"])));
         default:
           return undefined;
       }
@@ -4197,16 +4289,16 @@ var Outfit = /*#__PURE__*/function () {
   }, {
     key: "equipUsingFamiliar",
     value: function equipUsingFamiliar(item, slot) {
-      if (![undefined, $slot(_templateObject26 || (_templateObject26 = _taggedTemplateLiteral(["familiar"])))].includes(slot)) return false;
-      if (this.equips.has($slot(_templateObject27 || (_templateObject27 = _taggedTemplateLiteral(["familiar"]))))) return false;
+      if (![undefined, $slot(_templateObject26$1 || (_templateObject26$1 = _taggedTemplateLiteral(["familiar"])))].includes(slot)) return false;
+      if (this.equips.has($slot(_templateObject27$1 || (_templateObject27$1 = _taggedTemplateLiteral(["familiar"]))))) return false;
       if (kolmafia.booleanModifier(item, "Single Equip")) return false;
       var familiar = this.getHoldingFamiliar(item);
       // Hats/pants don't get the full effect on the familiar, unlike weapons/off-hands which are basically all fully functional
-      if (familiar === undefined || $familiars(_templateObject28 || (_templateObject28 = _taggedTemplateLiteral(["Fancypants Scarecrow, Mad Hatrack"]))).includes(familiar) && slot === undefined) {
+      if (familiar === undefined || $familiars(_templateObject28$1 || (_templateObject28$1 = _taggedTemplateLiteral(["Fancypants Scarecrow, Mad Hatrack"]))).includes(familiar) && slot === undefined) {
         return false;
       }
       if (!this.equip(familiar)) return false;
-      this.equips.set($slot(_templateObject29 || (_templateObject29 = _taggedTemplateLiteral(["familiar"]))), item);
+      this.equips.set($slot(_templateObject29$1 || (_templateObject29$1 = _taggedTemplateLiteral(["familiar"]))), item);
       return true;
     }
   }, {
@@ -4220,10 +4312,10 @@ var Outfit = /*#__PURE__*/function () {
       if (familiar === this.familiar) return true;
       if (this.familiar !== undefined) return false;
       if (familiar !== $familiar.none) {
-        if (!have(familiar)) return false;
+        if (!have$1(familiar)) return false;
         if (Array.from(this.riders.values()).includes(familiar)) return false;
       }
-      var item = this.equips.get($slot(_templateObject30 || (_templateObject30 = _taggedTemplateLiteral(["familiar"]))));
+      var item = this.equips.get($slot(_templateObject30$1 || (_templateObject30$1 = _taggedTemplateLiteral(["familiar"]))));
       if (item !== undefined && item !== $item.none && !kolmafia.canEquip(familiar, item)) return false;
       this.familiar = familiar;
       return true;
@@ -4236,7 +4328,7 @@ var Outfit = /*#__PURE__*/function () {
       var succeeded = true;
       for (var _i = 0, _outfitSlots = outfitSlots; _i < _outfitSlots.length; _i++) {
         var slotName = _outfitSlots[_i];
-        var slot = (_a = new Map([["famequip", $slot(_templateObject31 || (_templateObject31 = _taggedTemplateLiteral(["familiar"])))], ["offhand", $slot(_templateObject32 || (_templateObject32 = _taggedTemplateLiteral(["off-hand"])))]]).get(slotName)) !== null && _a !== void 0 ? _a : kolmafia.toSlot(slotName);
+        var slot = (_a = new Map([["famequip", $slot(_templateObject31$1 || (_templateObject31$1 = _taggedTemplateLiteral(["familiar"])))], ["offhand", $slot(_templateObject32$1 || (_templateObject32$1 = _taggedTemplateLiteral(["off-hand"])))]]).get(slotName)) !== null && _a !== void 0 ? _a : kolmafia.toSlot(slotName);
         var itemOrItems = spec[slotName];
         if (itemOrItems !== undefined && !this.equip(itemOrItems, slot)) succeeded = false;
       }
@@ -4351,7 +4443,7 @@ var Outfit = /*#__PURE__*/function () {
           value = _ref4[1];
         return value;
       });
-      var fam = targets.find(f => have(f) && this.familiar !== f && !otherRiders.includes(f));
+      var fam = targets.find(f => have$1(f) && this.familiar !== f && !otherRiders.includes(f));
       if (fam) {
         this.riders.set(slot, fam);
         return true;
@@ -4370,7 +4462,7 @@ var Outfit = /*#__PURE__*/function () {
   }, {
     key: "bjornify",
     value: function bjornify(target) {
-      return this.equipRider(target, $slot(_templateObject33 || (_templateObject33 = _taggedTemplateLiteral(["buddy-bjorn"]))));
+      return this.equipRider(target, $slot(_templateObject33$1 || (_templateObject33$1 = _taggedTemplateLiteral(["buddy-bjorn"]))));
     }
     /**
      * Add anenthroned familiar to the outfit.
@@ -4384,7 +4476,7 @@ var Outfit = /*#__PURE__*/function () {
   }, {
     key: "enthrone",
     value: function enthrone(target) {
-      return this.equipRider(target, $slot(_templateObject34 || (_templateObject34 = _taggedTemplateLiteral(["crown-of-thrones"]))));
+      return this.equipRider(target, $slot(_templateObject34$1 || (_templateObject34$1 = _taggedTemplateLiteral(["crown-of-thrones"]))));
     }
     /**
      * Set the provided modes for items that may be equipped in the outfit.
@@ -4480,22 +4572,22 @@ var Outfit = /*#__PURE__*/function () {
       var targetEquipment = Array.from(this.equips.values());
       var usedSlots = new Set();
       // First, we equip non-accessory equipment.
-      var nonaccessorySlots = $slots(_templateObject35 || (_templateObject35 = _taggedTemplateLiteral(["weapon, off-hand, hat, back, shirt, pants, familiar"])));
-      var bjorn = this.riders.get($slot(_templateObject36 || (_templateObject36 = _taggedTemplateLiteral(["buddy-bjorn"]))));
-      if (bjorn && (this.equips.get($slot(_templateObject37 || (_templateObject37 = _taggedTemplateLiteral(["back"])))) === $item(_templateObject38 || (_templateObject38 = _taggedTemplateLiteral(["Buddy Bjorn"]))) || this.getBonus($item(_templateObject39 || (_templateObject39 = _taggedTemplateLiteral(["Buddy Bjorn"])))))) {
-        usedSlots.add($slot(_templateObject40 || (_templateObject40 = _taggedTemplateLiteral(["buddy-bjorn"]))));
-        usedSlots.add($slot(_templateObject41 || (_templateObject41 = _taggedTemplateLiteral(["crown-of-thrones"]))));
+      var nonaccessorySlots = $slots(_templateObject35$1 || (_templateObject35$1 = _taggedTemplateLiteral(["weapon, off-hand, hat, back, shirt, pants, familiar"])));
+      var bjorn = this.riders.get($slot(_templateObject36$1 || (_templateObject36$1 = _taggedTemplateLiteral(["buddy-bjorn"]))));
+      if (bjorn && (this.equips.get($slot(_templateObject37$1 || (_templateObject37$1 = _taggedTemplateLiteral(["back"])))) === $item(_templateObject38$1 || (_templateObject38$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))) || this.getBonus($item(_templateObject39$1 || (_templateObject39$1 = _taggedTemplateLiteral(["Buddy Bjorn"])))))) {
+        usedSlots.add($slot(_templateObject40$1 || (_templateObject40$1 = _taggedTemplateLiteral(["buddy-bjorn"]))));
+        usedSlots.add($slot(_templateObject41$1 || (_templateObject41$1 = _taggedTemplateLiteral(["crown-of-thrones"]))));
       }
-      var crown = this.riders.get($slot(_templateObject42 || (_templateObject42 = _taggedTemplateLiteral(["crown-of-thrones"]))));
-      if (crown && (this.equips.get($slot(_templateObject43 || (_templateObject43 = _taggedTemplateLiteral(["hat"])))) === $item(_templateObject44 || (_templateObject44 = _taggedTemplateLiteral(["Crown of Thrones"]))) || this.getBonus($item(_templateObject45 || (_templateObject45 = _taggedTemplateLiteral(["Crown of Thrones"])))))) {
-        usedSlots.add($slot(_templateObject46 || (_templateObject46 = _taggedTemplateLiteral(["buddy-bjorn"]))));
-        usedSlots.add($slot(_templateObject47 || (_templateObject47 = _taggedTemplateLiteral(["crown-of-thrones"]))));
+      var crown = this.riders.get($slot(_templateObject42$1 || (_templateObject42$1 = _taggedTemplateLiteral(["crown-of-thrones"]))));
+      if (crown && (this.equips.get($slot(_templateObject43$1 || (_templateObject43$1 = _taggedTemplateLiteral(["hat"])))) === $item(_templateObject44$1 || (_templateObject44$1 = _taggedTemplateLiteral(["Crown of Thrones"]))) || this.getBonus($item(_templateObject45$1 || (_templateObject45$1 = _taggedTemplateLiteral(["Crown of Thrones"])))))) {
+        usedSlots.add($slot(_templateObject46$1 || (_templateObject46$1 = _taggedTemplateLiteral(["buddy-bjorn"]))));
+        usedSlots.add($slot(_templateObject47$1 || (_templateObject47$1 = _taggedTemplateLiteral(["crown-of-thrones"]))));
       }
       // Then, we remove existing equipment only when it would block the new outfit:
       // 1. An existing 2-handed weapon would block offhands
-      if (weaponHands(kolmafia.equippedItem($slot(_templateObject48 || (_templateObject48 = _taggedTemplateLiteral(["weapon"]))))) !== 1 && this.equips.has($slot(_templateObject49 || (_templateObject49 = _taggedTemplateLiteral(["offhand"])))) && !this.equips.has($slot(_templateObject50 || (_templateObject50 = _taggedTemplateLiteral(["weapon"]))))) kolmafia.equip($slot(_templateObject51 || (_templateObject51 = _taggedTemplateLiteral(["weapon"]))), $item.none);
+      if (weaponHands(kolmafia.equippedItem($slot(_templateObject48$1 || (_templateObject48$1 = _taggedTemplateLiteral(["weapon"]))))) !== 1 && this.equips.has($slot(_templateObject49$1 || (_templateObject49$1 = _taggedTemplateLiteral(["offhand"])))) && !this.equips.has($slot(_templateObject50$1 || (_templateObject50$1 = _taggedTemplateLiteral(["weapon"]))))) kolmafia.equip($slot(_templateObject51$1 || (_templateObject51$1 = _taggedTemplateLiteral(["weapon"]))), $item.none);
       // 2. An existing dual-fisted ranged weapon would block melee weapons.
-      if (!weaponsCompatible(this.equips.get($slot(_templateObject52 || (_templateObject52 = _taggedTemplateLiteral(["weapon"])))), kolmafia.equippedItem($slot(_templateObject53 || (_templateObject53 = _taggedTemplateLiteral(["off-hand"])))))) kolmafia.equip($slot(_templateObject54 || (_templateObject54 = _taggedTemplateLiteral(["off-hand"]))), $item.none);
+      if (!weaponsCompatible(this.equips.get($slot(_templateObject52$1 || (_templateObject52$1 = _taggedTemplateLiteral(["weapon"])))), kolmafia.equippedItem($slot(_templateObject53$1 || (_templateObject53$1 = _taggedTemplateLiteral(["off-hand"])))))) kolmafia.equip($slot(_templateObject54$1 || (_templateObject54$1 = _taggedTemplateLiteral(["off-hand"]))), $item.none);
       // 3. Equipment that will be used in a different slot than
       // where it is currently equipped, to avoid a mafia issue.
       // Order is anchored here to prevent DFSS shenanigans
@@ -4529,7 +4621,7 @@ var Outfit = /*#__PURE__*/function () {
       } finally {
         _iterator4.f();
       }
-      var accessorySlots = $slots(_templateObject55 || (_templateObject55 = _taggedTemplateLiteral(["acc1, acc2, acc3"])));
+      var accessorySlots = $slots(_templateObject55$1 || (_templateObject55$1 = _taggedTemplateLiteral(["acc1, acc2, acc3"])));
       var accessoryEquips = accessorySlots.map(slot => this.equips.get(slot)).filter(item => item !== undefined);
       // To plan how to equip accessories, first check which accessories are
       // already equipped in some accessory slot. There is no need to move them,
@@ -4593,11 +4685,11 @@ var Outfit = /*#__PURE__*/function () {
       // Set the modes of any equipped items.
       applyModes(modes);
       // Handle the rider slots next
-      if (bjorn && kolmafia.haveEquipped($item(_templateObject56 || (_templateObject56 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) {
+      if (bjorn && kolmafia.haveEquipped($item(_templateObject56$1 || (_templateObject56$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) {
         if (kolmafia.myEnthronedFamiliar() === bjorn) kolmafia.enthroneFamiliar($familiar.none);
         if (kolmafia.myBjornedFamiliar() !== bjorn) kolmafia.bjornifyFamiliar(bjorn);
       }
-      if (crown && kolmafia.haveEquipped($item(_templateObject57 || (_templateObject57 = _taggedTemplateLiteral(["Crown of Thrones"]))))) {
+      if (crown && kolmafia.haveEquipped($item(_templateObject57$1 || (_templateObject57$1 = _taggedTemplateLiteral(["Crown of Thrones"]))))) {
         if (kolmafia.myBjornedFamiliar() === crown) kolmafia.bjornifyFamiliar($familiar.none);
         if (kolmafia.myEnthronedFamiliar() !== crown) kolmafia.enthroneFamiliar(crown);
       }
@@ -4634,7 +4726,7 @@ var Outfit = /*#__PURE__*/function () {
       } finally {
         _iterator7.f();
       }
-      for (var _i4 = 0, _arr = [[$slot(_templateObject58 || (_templateObject58 = _taggedTemplateLiteral(["buddy-bjorn"]))), $item(_templateObject59 || (_templateObject59 = _taggedTemplateLiteral(["Buddy Bjorn"]))), kolmafia.myBjornedFamiliar], [$slot(_templateObject60 || (_templateObject60 = _taggedTemplateLiteral(["crown-of-thrones"]))), $item(_templateObject61 || (_templateObject61 = _taggedTemplateLiteral(["Crown of Thrones"]))), kolmafia.myEnthronedFamiliar]]; _i4 < _arr.length; _i4++) {
+      for (var _i4 = 0, _arr = [[$slot(_templateObject58$1 || (_templateObject58$1 = _taggedTemplateLiteral(["buddy-bjorn"]))), $item(_templateObject59$1 || (_templateObject59$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))), kolmafia.myBjornedFamiliar], [$slot(_templateObject60$1 || (_templateObject60$1 = _taggedTemplateLiteral(["crown-of-thrones"]))), $item(_templateObject61$1 || (_templateObject61$1 = _taggedTemplateLiteral(["Crown of Thrones"]))), kolmafia.myEnthronedFamiliar]]; _i4 < _arr.length; _i4++) {
         var _arr$_i = _slicedToArray(_arr[_i4], 3),
           rider = _arr$_i[0],
           throne = _arr$_i[1],
@@ -4711,14 +4803,14 @@ var Outfit = /*#__PURE__*/function () {
       // Add all equipment forced in a particular slot
       for (var _i5 = 0, _outfitSlots2 = outfitSlots; _i5 < _outfitSlots2.length; _i5++) {
         var slotName = _outfitSlots2[_i5];
-        var entry = this.equips.get((_a = new Map([["famequip", $slot(_templateObject62 || (_templateObject62 = _taggedTemplateLiteral(["familiar"])))], ["offhand", $slot(_templateObject63 || (_templateObject63 = _taggedTemplateLiteral(["off-hand"])))]]).get(slotName)) !== null && _a !== void 0 ? _a : kolmafia.toSlot(slotName));
+        var entry = this.equips.get((_a = new Map([["famequip", $slot(_templateObject62$1 || (_templateObject62$1 = _taggedTemplateLiteral(["familiar"])))], ["offhand", $slot(_templateObject63$1 || (_templateObject63$1 = _taggedTemplateLiteral(["off-hand"])))]]).get(slotName)) !== null && _a !== void 0 ? _a : kolmafia.toSlot(slotName));
         if (entry) result[slotName] = entry;
       }
       // Include the riders
       var riders = {};
-      var buddyRider = this.riders.get($slot(_templateObject64 || (_templateObject64 = _taggedTemplateLiteral(["buddy-bjorn"]))));
+      var buddyRider = this.riders.get($slot(_templateObject64$1 || (_templateObject64$1 = _taggedTemplateLiteral(["buddy-bjorn"]))));
       if (buddyRider !== undefined) riders["buddy-bjorn"] = buddyRider;
-      var throneRider = this.riders.get($slot(_templateObject65 || (_templateObject65 = _taggedTemplateLiteral(["crown-of-thrones"]))));
+      var throneRider = this.riders.get($slot(_templateObject65$1 || (_templateObject65$1 = _taggedTemplateLiteral(["crown-of-thrones"]))));
       if (throneRider !== undefined) riders["crown-of-thrones"] = throneRider;
       if (buddyRider !== undefined || throneRider !== undefined) result.riders = riders;
       if (this.preActions.length) result.beforeDress = this.preActions;
@@ -4736,14 +4828,14 @@ var Outfit = /*#__PURE__*/function () {
       }
       for (var _i6 = 0, _outfitSlots3 = outfitSlots; _i6 < _outfitSlots3.length; _i6++) {
         var slotName = _outfitSlots3[_i6];
-        var slot = (_a = new Map([["famequip", $slot(_templateObject66 || (_templateObject66 = _taggedTemplateLiteral(["familiar"])))], ["offhand", $slot(_templateObject67 || (_templateObject67 = _taggedTemplateLiteral(["off-hand"])))]]).get(slotName)) !== null && _a !== void 0 ? _a : kolmafia.toSlot(slotName);
+        var slot = (_a = new Map([["famequip", $slot(_templateObject66$1 || (_templateObject66$1 = _taggedTemplateLiteral(["familiar"])))], ["offhand", $slot(_templateObject67$1 || (_templateObject67$1 = _taggedTemplateLiteral(["off-hand"])))]]).get(slotName)) !== null && _a !== void 0 ? _a : kolmafia.toSlot(slotName);
         var item = kolmafia.equippedItem(slot);
         if (!outfit.equip(item, slot)) {
           throw "Failed to create outfit from current state (expected: ".concat(slot, " ").concat(item, ")");
         }
       }
-      if (kolmafia.haveEquipped($item(_templateObject68 || (_templateObject68 = _taggedTemplateLiteral(["Crown of Thrones"]))))) outfit.riders.set($slot(_templateObject69 || (_templateObject69 = _taggedTemplateLiteral(["crown-of-thrones"]))), kolmafia.myEnthronedFamiliar());
-      if (kolmafia.haveEquipped($item(_templateObject70 || (_templateObject70 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) outfit.riders.set($slot(_templateObject71 || (_templateObject71 = _taggedTemplateLiteral(["buddy-bjorn"]))), kolmafia.myBjornedFamiliar());
+      if (kolmafia.haveEquipped($item(_templateObject68$1 || (_templateObject68$1 = _taggedTemplateLiteral(["Crown of Thrones"]))))) outfit.riders.set($slot(_templateObject69$1 || (_templateObject69$1 = _taggedTemplateLiteral(["crown-of-thrones"]))), kolmafia.myEnthronedFamiliar());
+      if (kolmafia.haveEquipped($item(_templateObject70$1 || (_templateObject70$1 = _taggedTemplateLiteral(["Buddy Bjorn"]))))) outfit.riders.set($slot(_templateObject71$1 || (_templateObject71$1 = _taggedTemplateLiteral(["buddy-bjorn"]))), kolmafia.myBjornedFamiliar());
       outfit.setModes(getCurrentModes());
       return outfit;
     }
@@ -4835,17 +4927,17 @@ function getMode(property, options) {
  * (Ranged weapons cannot be equipped alongside melee/myst weapons).
  */
 function weaponsCompatible(weapon, offhand) {
-  if (!weapon || weapon === $item(_templateObject72 || (_templateObject72 = _taggedTemplateLiteral(["none"])))) return true;
-  if (!offhand || offhand === $item(_templateObject73 || (_templateObject73 = _taggedTemplateLiteral(["none"])))) return true;
-  if (kolmafia.toSlot(offhand) !== $slot(_templateObject74 || (_templateObject74 = _taggedTemplateLiteral(["weapon"])))) return true;
+  if (!weapon || weapon === $item(_templateObject72$1 || (_templateObject72$1 = _taggedTemplateLiteral(["none"])))) return true;
+  if (!offhand || offhand === $item(_templateObject73$1 || (_templateObject73$1 = _taggedTemplateLiteral(["none"])))) return true;
+  if (kolmafia.toSlot(offhand) !== $slot(_templateObject74$1 || (_templateObject74$1 = _taggedTemplateLiteral(["weapon"])))) return true;
   var weaponStat = kolmafia.weaponType(weapon);
   var offhandStat = kolmafia.weaponType(offhand);
-  if (weaponStat === $stat(_templateObject75 || (_templateObject75 = _taggedTemplateLiteral(["Moxie"]))) && (offhandStat === $stat(_templateObject76 || (_templateObject76 = _taggedTemplateLiteral(["Mysticality"]))) || offhandStat === $stat(_templateObject77 || (_templateObject77 = _taggedTemplateLiteral(["Muscle"]))))) return false;
-  if (offhandStat === $stat(_templateObject78 || (_templateObject78 = _taggedTemplateLiteral(["Moxie"]))) && (weaponStat === $stat(_templateObject79 || (_templateObject79 = _taggedTemplateLiteral(["Mysticality"]))) || weaponStat === $stat(_templateObject80 || (_templateObject80 = _taggedTemplateLiteral(["Muscle"]))))) return false;
+  if (weaponStat === $stat(_templateObject75$1 || (_templateObject75$1 = _taggedTemplateLiteral(["Moxie"]))) && (offhandStat === $stat(_templateObject76$1 || (_templateObject76$1 = _taggedTemplateLiteral(["Mysticality"]))) || offhandStat === $stat(_templateObject77$1 || (_templateObject77$1 = _taggedTemplateLiteral(["Muscle"]))))) return false;
+  if (offhandStat === $stat(_templateObject78$1 || (_templateObject78$1 = _taggedTemplateLiteral(["Moxie"]))) && (weaponStat === $stat(_templateObject79 || (_templateObject79 = _taggedTemplateLiteral(["Mysticality"]))) || weaponStat === $stat(_templateObject80 || (_templateObject80 = _taggedTemplateLiteral(["Muscle"]))))) return false;
   return true;
 }
 
-var _templateObject$i;
+var _templateObject$l;
 var grimoireCCS = "grimoire_macro";
 /**
  * An Engine which allows for custom engine state. Most beginning users should
@@ -5305,7 +5397,7 @@ ContextualEngine.defaultSettings = {
   libramSkillsSoftcore: "none"
 };
 function maxSongs() {
-  return have($skill(_templateObject$i || (_templateObject$i = _taggedTemplateLiteral(["Mariachi Memory"])))) ? 4 : 3;
+  return have$1($skill(_templateObject$l || (_templateObject$l = _taggedTemplateLiteral(["Mariachi Memory"])))) ? 4 : 3;
 }
 var wanderingNCs = new Set([
 // Halloweener dog noncombats
@@ -5381,6 +5473,12 @@ var VALUE_EVENING = numberPref("cap_valueEvening", 6500);
 var VALUE_OVERDRUNK = numberPref("cap_valueOverdrunk", 6000);
 var VALUE_NIGHTCAP = VALUE_MORNING;
 
+/** valueOfAdventure for a trick-or-treating (farm=ween) leg, which garbo's
+ * diet and the overdrink use; `cap_valueWeen`. Unset (0), each leg uses its
+ * usual value: VALUE_MORNING or VALUE_EVENING. `cap weenvalue` prints what a
+ * turn of trick-or-treating looks to be worth, to set it from. */
+var VALUE_WEEN_OVERRIDE = numberPref("cap_valueWeen", 0);
+
 /**
  * Halfway between the two halves of the loop, for a leg that is neither: the
  * farming that follows a multi-day ascension finishing. It runs in the
@@ -5409,7 +5507,7 @@ var DAY_TOLERANCE = 5;
  * another garbo call; the end-of-day check has to allow for that. */
 var NIGHT_TOLERANCE = TURNS_TO_SAVE_OVERNIGHT + WORTHWHILE_ADVS;
 
-var _templateObject$h, _templateObject2$e, _templateObject3$9;
+var _templateObject$k, _templateObject2$g, _templateObject3$b;
 
 /**
  * PirateRealm refuses to start a voyage below this many adventures --
@@ -5433,10 +5531,10 @@ var PIRATEREALM_MIN_ADVENTURES = 40;
  * -- the whole day's diet -- which is precisely what we're trying not to do
  * to garbo.
  */
-var TOP_UP_FOODS = [$item(_templateObject$h || (_templateObject$h = _taggedTemplateLiteral(["roasted vegetable focaccia"]))), $item(_templateObject2$e || (_templateObject2$e = _taggedTemplateLiteral(["baked veggie ricotta casserole"])))];
+var TOP_UP_FOODS = [$item(_templateObject$k || (_templateObject$k = _taggedTemplateLiteral(["roasted vegetable focaccia"]))), $item(_templateObject2$g || (_templateObject2$g = _taggedTemplateLiteral(["baked veggie ricotta casserole"])))];
 
 /** Used once before each food: worth +1 adventure per point of fullness. */
-var TOP_UP_HELPER = $item(_templateObject3$9 || (_templateObject3$9 = _taggedTemplateLiteral(["mini kiwi aioli"])));
+var TOP_UP_HELPER = $item(_templateObject3$b || (_templateObject3$b = _taggedTemplateLiteral(["mini kiwi aioli"])));
 function spareFullness() {
   return kolmafia.fullnessLimit() - kolmafia.myFullness();
 }
@@ -5537,7 +5635,7 @@ function ensureAdventuresForPirateRealm() {
   return false;
 }
 
-var _templateObject$g, _templateObject2$d, _templateObject3$8, _templateObject4$8;
+var _templateObject$j, _templateObject2$f, _templateObject3$a, _templateObject4$a;
 
 /**
  * Prices the realm decisions and ticket buying run on. Each can be pinned with
@@ -5547,7 +5645,7 @@ var _templateObject$g, _templateObject2$d, _templateObject3$8, _templateObject4$
  *
  *   set cap_lylecoGuideOverride = 2000000
  */
-var OVERRIDE_SETTINGS = [[$item(_templateObject$g || (_templateObject$g = _taggedTemplateLiteral(["PirateRealm guest pass"]))), "cap_pirateRealmGuestPassOverride"], [$item(_templateObject2$d || (_templateObject2$d = _taggedTemplateLiteral(["FantasyRealm guest pass"]))), "cap_fantasyRealmGuestPassOverride"], [$item(_templateObject3$8 || (_templateObject3$8 = _taggedTemplateLiteral(["LyleCo Contractor's Manual"]))), "cap_lylecoGuideOverride"], [$item(_templateObject4$8 || (_templateObject4$8 = _taggedTemplateLiteral(["windicle"]))), "cap_windicleOverride"]];
+var OVERRIDE_SETTINGS = [[$item(_templateObject$j || (_templateObject$j = _taggedTemplateLiteral(["PirateRealm guest pass"]))), "cap_pirateRealmGuestPassOverride"], [$item(_templateObject2$f || (_templateObject2$f = _taggedTemplateLiteral(["FantasyRealm guest pass"]))), "cap_fantasyRealmGuestPassOverride"], [$item(_templateObject3$a || (_templateObject3$a = _taggedTemplateLiteral(["LyleCo Contractor's Manual"]))), "cap_lylecoGuideOverride"], [$item(_templateObject4$a || (_templateObject4$a = _taggedTemplateLiteral(["windicle"]))), "cap_windicleOverride"]];
 
 /** The override set for this item, if any. */
 function overrideFor(item) {
@@ -5573,7 +5671,7 @@ var OVERRIDABLE = OVERRIDE_SETTINGS.map(_ref3 => {
   return it;
 });
 
-var _templateObject$f, _templateObject2$c, _templateObject3$7, _templateObject4$7;
+var _templateObject$i, _templateObject2$e, _templateObject3$9, _templateObject4$9;
 
 /**
  * Whether the realms are worth their turns: estimate the meat a realm turn
@@ -5612,9 +5710,9 @@ function k(meat) {
   return "".concat(Math.round(meat / 1000), "k");
 }
 function pirateRealmEstimate() {
-  var meatPerFun = realmPrice($item(_templateObject$f || (_templateObject$f = _taggedTemplateLiteral(["PirateRealm guest pass"])))) / PR_PASS_FUN;
+  var meatPerFun = realmPrice($item(_templateObject$i || (_templateObject$i = _taggedTemplateLiteral(["PirateRealm guest pass"])))) / PR_PASS_FUN;
   var fun = PR_LEG.fun * meatPerFun;
-  var windicles = PR_LEG.windicles * realmPrice($item(_templateObject2$c || (_templateObject2$c = _taggedTemplateLiteral(["windicle"]))));
+  var windicles = PR_LEG.windicles * realmPrice($item(_templateObject2$e || (_templateObject2$e = _taggedTemplateLiteral(["windicle"]))));
   var total = fun + windicles + PR_LEG.meat;
   return {
     perTurn: Math.round(total / PR_LEG.turns),
@@ -5622,8 +5720,8 @@ function pirateRealmEstimate() {
   };
 }
 function fantasyRealmEstimate() {
-  var viaPass = realmPrice($item(_templateObject3$7 || (_templateObject3$7 = _taggedTemplateLiteral(["FantasyRealm guest pass"])))) / FR_PASS_RUBEES;
-  var viaGuide = realmPrice($item(_templateObject4$7 || (_templateObject4$7 = _taggedTemplateLiteral(["LyleCo Contractor's Manual"])))) / LYLECO_RUBEES;
+  var viaPass = realmPrice($item(_templateObject3$9 || (_templateObject3$9 = _taggedTemplateLiteral(["FantasyRealm guest pass"])))) / FR_PASS_RUBEES;
+  var viaGuide = realmPrice($item(_templateObject4$9 || (_templateObject4$9 = _taggedTemplateLiteral(["LyleCo Contractor's Manual"])))) / LYLECO_RUBEES;
   var meatPerRubee = Math.max(viaPass, viaGuide);
   var via = viaGuide > viaPass ? "LyleCo" : "guest pass";
   var rubees = FR_RUN.rubees * meatPerRubee;
@@ -5676,7 +5774,7 @@ function goToFantasyRealm() {
   return false;
 }
 
-var _templateObject$e, _templateObject2$b, _templateObject3$6, _templateObject4$6;
+var _templateObject$h, _templateObject2$d, _templateObject3$8, _templateObject4$8;
 
 /**
  * Garbo sets up and runs the PirateRealm cockroach leg itself when its target
@@ -5694,7 +5792,7 @@ var ISLAND_REACHED_STEP = 4;
 function pastTrashIsland() {
   var step = questStep("_questPirateRealm");
   if (step < ISLAND_REACHED_STEP) return false;
-  return step === 999 || get("_lastPirateRealmIsland") !== $location(_templateObject$e || (_templateObject$e = _taggedTemplateLiteral(["Trash Island"])));
+  return step === 999 || get("_lastPirateRealmIsland") !== $location(_templateObject$h || (_templateObject$h = _taggedTemplateLiteral(["Trash Island"])));
 }
 
 /**
@@ -5725,7 +5823,7 @@ function assertReachedTrashIsland(target) {
 
 /** Only spend a Dinsey ticket on garbo if there's enough day left to use it. */
 function checkWorthGarboing() {
-  var alreadyHaveAccess = kolmafia.isAccessible($coinmaster(_templateObject2$b || (_templateObject2$b = _taggedTemplateLiteral(["The Dinsey Company Store"]))));
+  var alreadyHaveAccess = kolmafia.isAccessible($coinmaster(_templateObject2$d || (_templateObject2$d = _taggedTemplateLiteral(["The Dinsey Company Store"]))));
   var haveTurns = kolmafia.myAdventures() > 50;
   var guessAtLimit = 9;
   var spareInebriety = kolmafia.inebrietyLimit() - kolmafia.myInebriety();
@@ -5785,12 +5883,12 @@ function safeGarbo(turnsToSave, doRealms, isEvening) {
     // Trash Island. If garbo couldn't start one (its 40-adventure failsafe
     // swaps the target instead), a whole fresh voyage won't fit, so leave it.
     if (doPirateRealm) {
-      if (get("_lastPirateRealmIsland") !== $location(_templateObject3$6 || (_templateObject3$6 = _taggedTemplateLiteral(["Trash Island"])))) {
+      if (get("_lastPirateRealmIsland") !== $location(_templateObject3$8 || (_templateObject3$8 = _taggedTemplateLiteral(["Trash Island"])))) {
         kolmafia.print("Garbo didn't start a PirateRealm voyage today; skipping the rest of it", "purple");
       } else if (get("_questPirateRealm") !== "finished") {
         // Always Storm Island: windicles are most of what finishing a voyage
         // is worth (see realms.ts), and the mall price says what they're worth.
-        kolmafia.useFamiliar($familiar(_templateObject4$6 || (_templateObject4$6 = _taggedTemplateLiteral(["Jill-of-All-Trades"]))));
+        kolmafia.useFamiliar($familiar(_templateObject4$8 || (_templateObject4$8 = _taggedTemplateLiteral(["Jill-of-All-Trades"]))));
         kolmafia.cliExecute("PirateRealm_cap storm");
       }
     }
@@ -5844,17 +5942,17 @@ function run(command) {
   }
 }
 
-var _templateObject$d, _templateObject2$a;
+var _templateObject$g, _templateObject2$c;
 
 /** Ported from general/open_beach.ash. */
 function openBeach() {
   // Get access to the beach if we don't have it
-  if (kolmafia.itemAmount($item(_templateObject$d || (_templateObject$d = _taggedTemplateLiteral(["bitchin' meatcar"])))) === 0) {
-    kolmafia.create($item(_templateObject2$a || (_templateObject2$a = _taggedTemplateLiteral(["bitchin' meatcar"]))));
+  if (kolmafia.itemAmount($item(_templateObject$g || (_templateObject$g = _taggedTemplateLiteral(["bitchin' meatcar"])))) === 0) {
+    kolmafia.create($item(_templateObject2$c || (_templateObject2$c = _taggedTemplateLiteral(["bitchin' meatcar"]))));
   }
 }
 
-var _templateObject$c, _templateObject2$9, _templateObject3$5, _templateObject4$5, _templateObject5$4, _templateObject6$2, _templateObject7$2;
+var _templateObject$f, _templateObject2$b, _templateObject3$7, _templateObject4$7, _templateObject5$5, _templateObject6$3, _templateObject7$3;
 
 /**
  * Ported from general/pick_lock.ash. Uses withChoice instead of the
@@ -5866,18 +5964,18 @@ var _templateObject$c, _templateObject2$9, _templateObject3$5, _templateObject4$
  * callback throws.
  */
 function pickLock() {
-  if (kolmafia.haveSkill($skill(_templateObject$c || (_templateObject$c = _taggedTemplateLiteral(["Lock Picking"])))) && !get("lockPicked")) {
+  if (kolmafia.haveSkill($skill(_templateObject$f || (_templateObject$f = _taggedTemplateLiteral(["Lock Picking"])))) && !get("lockPicked")) {
     var keyChoice = 1 + Math.floor(Math.random() * 3);
     withChoice(1414, keyChoice, () => kolmafia.cliExecute("cast lock picking"));
   }
-  if (kolmafia.itemAmount($item(_templateObject2$9 || (_templateObject2$9 = _taggedTemplateLiteral(["Boris's key"])))) > 0) {
-    kolmafia.create($item(_templateObject3$5 || (_templateObject3$5 = _taggedTemplateLiteral(["Boris's key lime pie"]))));
+  if (kolmafia.itemAmount($item(_templateObject2$b || (_templateObject2$b = _taggedTemplateLiteral(["Boris's key"])))) > 0) {
+    kolmafia.create($item(_templateObject3$7 || (_templateObject3$7 = _taggedTemplateLiteral(["Boris's key lime pie"]))));
   }
-  if (kolmafia.itemAmount($item(_templateObject4$5 || (_templateObject4$5 = _taggedTemplateLiteral(["Jarlsberg's key"])))) > 0) {
-    kolmafia.create($item(_templateObject5$4 || (_templateObject5$4 = _taggedTemplateLiteral(["Jarlsberg's key lime pie"]))));
+  if (kolmafia.itemAmount($item(_templateObject4$7 || (_templateObject4$7 = _taggedTemplateLiteral(["Jarlsberg's key"])))) > 0) {
+    kolmafia.create($item(_templateObject5$5 || (_templateObject5$5 = _taggedTemplateLiteral(["Jarlsberg's key lime pie"]))));
   }
-  if (kolmafia.itemAmount($item(_templateObject6$2 || (_templateObject6$2 = _taggedTemplateLiteral(["Sneaky Pete's key"])))) > 0) {
-    kolmafia.create($item(_templateObject7$2 || (_templateObject7$2 = _taggedTemplateLiteral(["Sneaky Pete's key lime pie"]))));
+  if (kolmafia.itemAmount($item(_templateObject6$3 || (_templateObject6$3 = _taggedTemplateLiteral(["Sneaky Pete's key"])))) > 0) {
+    kolmafia.create($item(_templateObject7$3 || (_templateObject7$3 = _taggedTemplateLiteral(["Sneaky Pete's key lime pie"]))));
   }
 }
 
@@ -5899,7 +5997,7 @@ function genericLoopStuff() {
   run("clan_peridot");
 }
 
-var _templateObject$b;
+var _templateObject$e;
 
 /** Ported from general/stooper_drink.ash. */
 function stooperDrink() {
@@ -5907,11 +6005,11 @@ function stooperDrink() {
     kolmafia.print("we may have overdrunk with stooper already?");
     return;
   }
-  kolmafia.useFamiliar($familiar(_templateObject$b || (_templateObject$b = _taggedTemplateLiteral(["Stooper"]))));
+  kolmafia.useFamiliar($familiar(_templateObject$e || (_templateObject$e = _taggedTemplateLiteral(["Stooper"]))));
   kolmafia.cliExecute("drink stillsuit distillate");
 }
 
-var _templateObject$a, _templateObject2$8;
+var _templateObject$d, _templateObject2$a;
 
 /** Ported from general/use_censer.ash. */
 function useCenser() {
@@ -5920,8 +6018,582 @@ function useCenser() {
 
   // todo see if this is still needed if garbo uses
   kolmafia.print("buying ".concat(mouthwashDesired, " mouthwash!"));
-  kolmafia.buy($coinmaster(_templateObject$a || (_templateObject$a = _taggedTemplateLiteral(["Sept-Ember Censer"]))), mouthwashDesired, $item(_templateObject2$8 || (_templateObject2$8 = _taggedTemplateLiteral(["Mmm-brr! brand mouthwash"]))));
+  kolmafia.buy($coinmaster(_templateObject$d || (_templateObject$d = _taggedTemplateLiteral(["Sept-Ember Censer"]))), mouthwashDesired, $item(_templateObject2$a || (_templateObject2$a = _taggedTemplateLiteral(["Mmm-brr! brand mouthwash"]))));
 }
+
+/**
+ * Picking freecandy's outfit and getting it into inventory, which is all
+ * freecandy looks at: pvp-safety closets anything over 20k, and some gear
+ * lives in the display case. planTreatOutfit has no side effects, so the
+ * Halloween guard can show it.
+ *
+ * cap passes the outfit as both freecandy's treatOutfit and trickOutfit.
+ * Left to itself freecandy fights its tricks in a Halloween costume hat
+ * (wolfman mask, mummy costume, ...), and then visits the next block's treat
+ * houses still wearing it unless the treat outfit has a hat of its own -- and
+ * KoL throws away a costume hat worn at a treat house. On 2026-12-16 that ate
+ * ~51 mummy costumes, then a wolfman mask, and KoLmafia's lost track of the hat
+ * crashed freecandy. Any full outfit counts as a costume for tricks too, and
+ * the trick monsters are trivial, so one outfit for both needs no hat at all.
+ */
+
+var fmtMeat = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+var inHand = item => kolmafia.itemAmount(item) + kolmafia.equippedAmount(item);
+var historical = item => Math.max(0, kolmafia.historicalPrice(item));
+function sourceOf(item) {
+  if (kolmafia.closetAmount(item) > 0) return "closet";
+  if (kolmafia.displayAmount(item) > 0) return "display";
+  return null;
+}
+function take(pull) {
+  return pull.from === "closet" ? kolmafia.takeCloset(1, pull.item) : kolmafia.takeDisplay(1, pull.item);
+}
+
+/** Average value of one candy from an outfit's treat house. */
+function treatValue(outfit, price) {
+  return sum(Object.entries(kolmafia.outfitTreats(outfit)), _ref => {
+    var _ref2 = _slicedToArray(_ref, 2),
+      name = _ref2[0],
+      chance = _ref2[1];
+    return chance * price(kolmafia.toItem(name));
+  });
+}
+
+// ---------- treat outfit ----------
+
+/** Every treat outfit we could wear today, from inventory, closet or display
+ * case, best treat first (historical prices, so no mall searches). */
+function treatOutfitOptions() {
+  var options = [];
+  // Typed as string[], but KoLmafia returns a map of outfit id -> name, which
+  // arrives as a plain object: not iterable.
+  for (var _i = 0, _Object$values = Object.values(kolmafia.allNormalOutfits()); _i < _Object$values.length; _i++) {
+    var name = _Object$values[_i];
+    if (!Object.keys(kolmafia.outfitTreats(name)).length) continue;
+    var pieces = kolmafia.outfitPieces(name);
+    if (!pieces.every(p => kolmafia.canEquip(p))) continue;
+    var pulls = [];
+    var available = true;
+    var _iterator = _createForOfIteratorHelper(pieces),
+      _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done;) {
+        var piece = _step.value;
+        if (inHand(piece) > 0) continue;
+        var from = sourceOf(piece);
+        if (!from) {
+          available = false;
+          break;
+        }
+        pulls.push({
+          item: piece,
+          from
+        });
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    if (available) options.push({
+      outfit: name,
+      treat: treatValue(name, historical),
+      pulls
+    });
+  }
+  return options.sort((a, b) => b.treat - a.treat);
+}
+
+/**
+ * Prints the best trick-or-treating outfits in the game (by the historical
+ * price of their treat), whether we own them, where the pieces are, and what
+ * the missing ones would cost -- to spot one worth buying.
+ */
+function reportTreatOutfits() {
+  var count = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 20;
+  var rows = Object.values(kolmafia.allNormalOutfits()).filter(name => Object.keys(kolmafia.outfitTreats(name)).length > 0).map(name => ({
+    name,
+    treat: treatValue(name, historical),
+    pieces: kolmafia.outfitPieces(name)
+  })).sort((a, b) => b.treat - a.treat).slice(0, count);
+  kolmafia.print("Best trick-or-treating outfits (treat value per candy, historical prices; 3 candies a block):", "blue");
+  rows.forEach((_ref3, i) => {
+    var name = _ref3.name,
+      treat = _ref3.treat,
+      pieces = _ref3.pieces;
+    var missing = pieces.filter(p => inHand(p) === 0 && !sourceOf(p));
+    var stored = pieces.filter(p => inHand(p) === 0 && sourceOf(p));
+    var cantWear = pieces.filter(p => !kolmafia.canEquip(p));
+    var status;
+    var color;
+    if (missing.length) {
+      var cost = sum(missing, historical);
+      status = "missing ".concat(missing.map(p => p.name).join(", ")).concat(cost ? " (~".concat(fmtMeat(cost), " to buy)") : "");
+      color = "gray";
+    } else if (stored.length) {
+      status = "owned; in closet/display: ".concat(stored.map(p => p.name).join(", "));
+      color = "orange";
+    } else {
+      status = "owned";
+      color = "green";
+    }
+    if (cantWear.length) status += "; can't wear ".concat(cantWear.map(p => p.name).join(", "), " yet");
+    kolmafia.print("".concat(i + 1, ". ").concat(name, ": ").concat(fmtMeat(treat), " -- ").concat(status), color);
+  });
+}
+
+/** Only fetch gear out of storage for a real gain: not worth exposing it to
+ * PvP for a few percent. */
+var PULL_MARGIN = 1.05;
+
+/** The outfit freecandy should get: the best one in hand, unless one we'd
+ * have to fetch is clearly better. */
+function planTreatOutfit() {
+  var options = treatOutfitOptions();
+  var bestInHand = options.find(o => !o.pulls.length) ?? null;
+  var best = options[0] ?? null;
+  if (best && best.pulls.length && (!bestInHand || best.treat > bestInHand.treat * PULL_MARGIN)) return best;
+  return bestInHand;
+}
+
+/** Fetches the planned outfit's pieces. Returns what it took, for putBack. */
+function pullTreatOutfit(plan) {
+  if (!plan || !plan.pulls.length) return [];
+  var taken = plan.pulls.filter(take);
+  kolmafia.print("Took ".concat(plan.outfit, " out (").concat(taken.map(p => "".concat(p.item.name, " from ").concat(p.from)).join(", "), ") for trick-or-treating"), "blue");
+  return taken;
+}
+
+/** Returns pulled pieces to where they came from. */
+function putBack(pulls) {
+  if (!pulls.length) return;
+  kolmafia.outfit("birthday suit");
+  var _iterator2 = _createForOfIteratorHelper(pulls),
+    _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+      var _step2$value = _step2.value,
+        item = _step2$value.item,
+        from = _step2$value.from;
+      if (kolmafia.itemAmount(item) < 1) continue;
+      if (from === "closet") kolmafia.putCloset(1, item);else kolmafia.putDisplay(1, item);
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+  kolmafia.print("Put back ".concat(pulls.map(p => p.item.name).join(", ")), "blue");
+}
+
+var _templateObject$c, _templateObject2$9, _templateObject3$6, _templateObject4$6;
+
+/**
+ * What a turn of trick-or-treating is worth, worked out the way freecandy
+ * does it (its baseAdventureValue). Per block of 12 houses (5 adventures):
+ * - 3 houses give the outfit's candy (x1.6 with a Trick-or-Treating Tot);
+ * - 4 houses give a generic candy. freecandy leaves these out; we count them,
+ *   but show them separately;
+ * - 1 block in 5 has a star house: a huge bowl of candy;
+ * - with the Tot, each block also averages 0.8 Prunets;
+ * - the 5 fights are free, and their small drops aren't counted.
+ * The outfit is the one cap will hand freecandy (see prep.ts), which may
+ * come out of the closet or display case first.
+ */
+
+var BLOCK_TURNS = 5;
+var STAR_HOUSE_CHANCE = 0.2;
+var GENERIC_TREATS = $items(_templateObject$c || (_templateObject$c = _taggedTemplateLiteral(["Swizzler, Milk Studs, PEEZ dispenser, box of Dweebs, bag of W&Ws"])));
+
+/** Current lowest mall price; 0 for things that can't be sold. */
+var value = item => Math.max(0, kolmafia.mallPrice(item));
+function estimateWeenValue() {
+  var _planTreatOutfit;
+  var haveTot = have$1($familiar(_templateObject2$9 || (_templateObject2$9 = _taggedTemplateLiteral(["Trick-or-Treating Tot"]))));
+  var outfit = ((_planTreatOutfit = planTreatOutfit()) === null || _planTreatOutfit === void 0 ? void 0 : _planTreatOutfit.outfit) ?? null;
+  var outfitCandy = outfit ? 3 * treatValue(outfit, value) * (haveTot ? 1.6 : 1) / BLOCK_TURNS : 0;
+  var bowl = STAR_HOUSE_CHANCE * value($item(_templateObject3$6 || (_templateObject3$6 = _taggedTemplateLiteral(["huge bowl of candy"])))) / BLOCK_TURNS;
+  var generic = 4 * sum(GENERIC_TREATS, value) / GENERIC_TREATS.length / BLOCK_TURNS;
+  var prunets = haveTot ? 4 * 0.2 * value($item(_templateObject4$6 || (_templateObject4$6 = _taggedTemplateLiteral(["Prunets"])))) / BLOCK_TURNS : 0;
+  return {
+    outfit,
+    perTurn: outfitCandy + bowl + generic + prunets,
+    outfitCandy,
+    bowl,
+    generic,
+    prunets,
+    compareTo: VALUE_MORNING
+  };
+}
+
+/** Prints the estimate (green if trick-or-treating beats a garbo turn, red if
+ * not), what cap will fetch for it, and the best outfits owned. */
+function reportWeenValue() {
+  var e = estimateWeenValue();
+  var diff = e.perTurn - e.compareTo;
+  var color = diff > 0 ? "green" : "red";
+  kolmafia.print("Ween estimate: ~".concat(fmtMeat(e.perTurn), " meat/turn trick-or-treating vs ").concat(fmtMeat(e.compareTo), " for a garbo turn ") + "(".concat(diff > 0 ? "+" : "").concat(fmtMeat(diff), ")"), color);
+  kolmafia.print("  outfit: ".concat(e.outfit ?? "none wearable!", " -- outfit candy ").concat(fmtMeat(e.outfitCandy), ", huge bowl ").concat(fmtMeat(e.bowl), ", ") + "generic candy ".concat(fmtMeat(e.generic)).concat(e.prunets ? ", Prunets ".concat(fmtMeat(e.prunets)) : "", " (per turn, at current mall prices)"), color);
+  var plan = planTreatOutfit();
+  if (plan !== null && plan !== void 0 && plan.pulls.length) {
+    kolmafia.print("  will take out for it: ".concat(plan.pulls.map(p => "".concat(p.item.name, " (").concat(p.from, ")")).join(", "), "; put back afterwards"));
+  }
+  var options = treatOutfitOptions().slice(0, 4);
+  kolmafia.print("  best outfits you own (treat value each, historical prices): " + (options.map(o => "".concat(o.outfit, " ").concat(fmtMeat(o.treat)).concat(o.pulls.length ? " (in closet/display)" : "")).join("; ") || "none"));
+  return e;
+}
+
+var _templateObject$b, _templateObject2$8, _templateObject3$5, _templateObject4$5, _templateObject5$4, _templateObject6$2, _templateObject7$2, _templateObject8$2, _templateObject9$2, _templateObject0$2, _templateObject1$2, _templateObject10$2, _templateObject11$2, _templateObject12$2, _templateObject13$2, _templateObject14$2, _templateObject15$2, _templateObject16$1, _templateObject17$1, _templateObject18$1, _templateObject19$1, _templateObject20$1, _templateObject21, _templateObject22, _templateObject23, _templateObject24, _templateObject25, _templateObject26, _templateObject27, _templateObject28, _templateObject29, _templateObject30, _templateObject31, _templateObject32, _templateObject33, _templateObject34, _templateObject35, _templateObject36, _templateObject37, _templateObject38, _templateObject39, _templateObject40, _templateObject41, _templateObject42, _templateObject43, _templateObject44, _templateObject45, _templateObject46, _templateObject47, _templateObject48, _templateObject49, _templateObject50, _templateObject51, _templateObject52, _templateObject53, _templateObject54, _templateObject55, _templateObject56, _templateObject57, _templateObject58, _templateObject59, _templateObject60, _templateObject61, _templateObject62, _templateObject63, _templateObject64, _templateObject65, _templateObject66, _templateObject67, _templateObject68, _templateObject69, _templateObject70, _templateObject71, _templateObject72, _templateObject73, _templateObject74, _templateObject75, _templateObject76, _templateObject77, _templateObject78;
+
+/**
+ * Which familiar fights freecandy's tricks, by expected meat per fight.
+ *
+ * The trick monsters drop next to no meat, so meat familiars are left out;
+ * what's left is the Temporal Riftlet (bonus adventures, worth a turn of
+ * trick-or-treating each) against familiars that drop items. The drop
+ * familiars and their rates are garbo's (packages/garbo/src/familiar/
+ * dropFamiliars.ts and constantValueFamiliars.ts), valued at the current
+ * lowest mall price instead of garboValue.
+ *
+ * A "limited" familiar's drops slow down or stop as the day's count rises,
+ * so cap runs one block with it and asks again. An unlimited one (the
+ * Riftlet, a constant-rate dropper) stays the best once it's the best, so it
+ * gets the rest of the turns.
+ */
+
+var RIFTLET = $familiar(_templateObject$b || (_templateObject$b = _taggedTemplateLiteral(["Temporal Riftlet"])));
+// freecandy's MAGIC_NUMBER: bonus adventures per pound per fight. At ~80 lb
+// that's ~0.1 a fight, which matches the 15 adventures from ~155 Riftlet
+// fights on 2026-12-16.
+var RIFTLET_ADVS_PER_LB = 0.00123839009288;
+
+/** Current lowest mall price; 0 for things that can't be sold. */
+var price = item => Math.max(0, kolmafia.mallPrice(item));
+var average = items => sum(items, price) / items.length;
+var STANDARD = [3.03, 3.42, 3.91, 4.52, 5.29];
+var COOKBOOK_INGREDIENTS = () => 3 * average($items(_templateObject2$8 || (_templateObject2$8 = _taggedTemplateLiteral(["Vegetable of Jarlsberg, Yeast of Boris, St. Sneaky Pete's Whey"])))) / 11;
+var DROPPERS = [{
+  familiar: $familiar(_templateObject3$5 || (_templateObject3$5 = _taggedTemplateLiteral(["Fist Turkey"]))),
+  expected: [3.91, 4.52, 4.52, 5.29, 5.29],
+  drop: $item(_templateObject4$5 || (_templateObject4$5 = _taggedTemplateLiteral(["Ambitious Turkey"])))
+}, {
+  familiar: $familiar(_templateObject5$4 || (_templateObject5$4 = _taggedTemplateLiteral(["Llama Lama"]))),
+  expected: [3.42, 3.91, 4.52, 5.29, 5.29],
+  drop: $item(_templateObject6$2 || (_templateObject6$2 = _taggedTemplateLiteral(["llama lama gong"])))
+}, {
+  familiar: $familiar(_templateObject7$2 || (_templateObject7$2 = _taggedTemplateLiteral(["Astral Badger"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject8$2 || (_templateObject8$2 = _taggedTemplateLiteral(["astral mushroom"])))
+}, {
+  familiar: $familiar(_templateObject9$2 || (_templateObject9$2 = _taggedTemplateLiteral(["Li'l Xenomorph"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject0$2 || (_templateObject0$2 = _taggedTemplateLiteral(["transporter transponder"])))
+}, {
+  familiar: $familiar(_templateObject1$2 || (_templateObject1$2 = _taggedTemplateLiteral(["Rogue Program"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject10$2 || (_templateObject10$2 = _taggedTemplateLiteral(["Game Grid token"])))
+}, {
+  familiar: $familiar(_templateObject11$2 || (_templateObject11$2 = _taggedTemplateLiteral(["Bloovian Groose"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject12$2 || (_templateObject12$2 = _taggedTemplateLiteral(["groose grease"])))
+}, {
+  familiar: $familiar(_templateObject13$2 || (_templateObject13$2 = _taggedTemplateLiteral(["Baby Sandworm"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject14$2 || (_templateObject14$2 = _taggedTemplateLiteral(["agua de vida"])))
+}, {
+  familiar: $familiar(_templateObject15$2 || (_templateObject15$2 = _taggedTemplateLiteral(["Green Pixie"]))),
+  // garbo: no absinthe drops while Absinthe-Minded
+  expected: n => have$1($effect(_templateObject16$1 || (_templateObject16$1 = _taggedTemplateLiteral(["Absinthe-Minded"])))) ? Infinity : STANDARD[n],
+  drop: $item(_templateObject17$1 || (_templateObject17$1 = _taggedTemplateLiteral(["tiny bottle of absinthe"])))
+}, {
+  familiar: $familiar(_templateObject18$1 || (_templateObject18$1 = _taggedTemplateLiteral(["Blavious Kloop"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject19$1 || (_templateObject19$1 = _taggedTemplateLiteral(["devilish folio"])))
+}, {
+  familiar: $familiar(_templateObject20$1 || (_templateObject20$1 = _taggedTemplateLiteral(["Galloping Grill"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject21 || (_templateObject21 = _taggedTemplateLiteral(["hot ashes"])))
+}, {
+  familiar: $familiar(_templateObject22 || (_templateObject22 = _taggedTemplateLiteral(["Grim Brother"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject23 || (_templateObject23 = _taggedTemplateLiteral(["grim fairy tale"])))
+}, {
+  familiar: $familiar(_templateObject24 || (_templateObject24 = _taggedTemplateLiteral(["Golden Monkey"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject25 || (_templateObject25 = _taggedTemplateLiteral(["powdered gold"])))
+}, {
+  familiar: $familiar(_templateObject26 || (_templateObject26 = _taggedTemplateLiteral(["Unconscious Collective"]))),
+  expected: STANDARD,
+  drop: $item(_templateObject27 || (_templateObject27 = _taggedTemplateLiteral(["Unconscious Collective Dream Jar"])))
+}, {
+  familiar: $familiar(_templateObject28 || (_templateObject28 = _taggedTemplateLiteral(["Ms. Puck Man"]))),
+  expected: Array($familiar(_templateObject29 || (_templateObject29 = _taggedTemplateLiteral(["Ms. Puck Man"]))).dropsLimit).fill(12.85),
+  drop: $item(_templateObject30 || (_templateObject30 = _taggedTemplateLiteral(["power pill"]))),
+  extra: () => price($item(_templateObject31 || (_templateObject31 = _taggedTemplateLiteral(["yellow pixel"]))))
+}, {
+  familiar: $familiar(_templateObject32 || (_templateObject32 = _taggedTemplateLiteral(["Puck Man"]))),
+  expected: Array($familiar(_templateObject33 || (_templateObject33 = _taggedTemplateLiteral(["Puck Man"]))).dropsLimit).fill(12.85),
+  drop: $item(_templateObject34 || (_templateObject34 = _taggedTemplateLiteral(["power pill"]))),
+  extra: () => price($item(_templateObject35 || (_templateObject35 = _taggedTemplateLiteral(["yellow pixel"]))))
+}, {
+  familiar: $familiar(_templateObject36 || (_templateObject36 = _taggedTemplateLiteral(["Adventurous Spelunker"]))),
+  expected: [7.0],
+  drop: $item(_templateObject37 || (_templateObject37 = _taggedTemplateLiteral(["Tales of Spelunking"])))
+}, {
+  familiar: $familiar(_templateObject38 || (_templateObject38 = _taggedTemplateLiteral(["Angry Jung Man"]))),
+  expected: [30.0],
+  drop: $item(_templateObject39 || (_templateObject39 = _taggedTemplateLiteral(["psychoanalytic jar"])))
+}, {
+  familiar: $familiar(_templateObject40 || (_templateObject40 = _taggedTemplateLiteral(["Grimstone Golem"]))),
+  expected: [45.0],
+  drop: $item(_templateObject41 || (_templateObject41 = _taggedTemplateLiteral(["grimstone mask"])))
+}, {
+  familiar: $familiar(_templateObject42 || (_templateObject42 = _taggedTemplateLiteral(["Cookbookbat"]))),
+  expected: [33.0],
+  drop: $items(_templateObject43 || (_templateObject43 = _taggedTemplateLiteral(["Recipe of Before Yore: Deep Dish of Legend, Recipe of Before Yore: Pizza of Legend, Recipe of Before Yore: Calzone of Legend, Recipe of Before Yore: plain calzone, Recipe of Before Yore: roasted vegetable focaccia, Recipe of Before Yore: baked veggie ricotta, Recipe of Before Yore: roasted vegetable of J., Recipe of Before Yore: Pete's rich ricotta, Recipe of Before Yore: Boris's bread, Recipe of Before Yore: Boris's beer, Recipe of Before Yore: honey bun of Boris, Recipe of Before Yore: ratatouille de Jarlsberg, Recipe of Before Yore: Jarlsberg's vegetable soup, Recipe of Before Yore: Pete's wily whey bar, Recipe of Before Yore: St. Pete's sneaky smoothie"]))),
+  extra: COOKBOOK_INGREDIENTS
+}, {
+  familiar: $familiar(_templateObject44 || (_templateObject44 = _taggedTemplateLiteral(["Hobo in Sheep's Clothing"]))),
+  expected: n => 10 * n + 10,
+  drop: $item(_templateObject45 || (_templateObject45 = _taggedTemplateLiteral(["grubby wool"])))
+}, {
+  familiar: $familiar(_templateObject46 || (_templateObject46 = _taggedTemplateLiteral(["Jill-of-All-Trades"]))),
+  expected: n => 3 * Math.pow(20, n),
+  drop: $item(_templateObject47 || (_templateObject47 = _taggedTemplateLiteral(["map to a candy-rich block"])))
+}, {
+  familiar: $familiar(_templateObject48 || (_templateObject48 = _taggedTemplateLiteral(["Rockin' Robin"]))),
+  expected: n => n === $familiar(_templateObject49 || (_templateObject49 = _taggedTemplateLiteral(["Rockin' Robin"]))).dropsToday ? clamp(30 - get("rockinRobinProgress"), 1, 30) : 30,
+  drop: $item(_templateObject50 || (_templateObject50 = _taggedTemplateLiteral(["robin's egg"])))
+}, {
+  familiar: $familiar(_templateObject51 || (_templateObject51 = _taggedTemplateLiteral(["Optimistic Candle"]))),
+  expected: n => n === $familiar(_templateObject52 || (_templateObject52 = _taggedTemplateLiteral(["Optimistic Candle"]))).dropsToday ? clamp(30 - get("optimisticCandleProgress"), 1, 30) : 30,
+  drop: $item(_templateObject53 || (_templateObject53 = _taggedTemplateLiteral(["glob of melted wax"])))
+}, {
+  familiar: $familiar(_templateObject54 || (_templateObject54 = _taggedTemplateLiteral(["Garbage Fire"]))),
+  expected: n => n === $familiar(_templateObject55 || (_templateObject55 = _taggedTemplateLiteral(["Garbage Fire"]))).dropsToday ? clamp(30 - get("garbageFireProgress"), 1, 30) : 30,
+  drop: $items(_templateObject56 || (_templateObject56 = _taggedTemplateLiteral(["burning newspaper, extra-toasted half sandwich, mulled hobo wine"])))
+}];
+
+/** Constant-rate droppers: no daily limit, so the value never changes. */
+var CONSTANT = [{
+  familiar: $familiar(_templateObject57 || (_templateObject57 = _taggedTemplateLiteral(["Obtuse Angel"]))),
+  perFight: () => 0.02 * price($item(_templateObject58 || (_templateObject58 = _taggedTemplateLiteral(["time's arrow"]))))
+}, {
+  familiar: $familiar(_templateObject59 || (_templateObject59 = _taggedTemplateLiteral(["Shorter-Order Cook"]))),
+  perFight: () => average($items(_templateObject60 || (_templateObject60 = _taggedTemplateLiteral(["short beer, short stack of pancakes, short stick of butter, short glass of water, short white"])))) / 11
+}, {
+  familiar: $familiar(_templateObject61 || (_templateObject61 = _taggedTemplateLiteral(["Twitching Space Critter"]))),
+  perFight: () => Math.min(price($item(_templateObject62 || (_templateObject62 = _taggedTemplateLiteral(["twitching space egg"])))) * 0.0002, 690)
+}, {
+  familiar: $familiar(_templateObject63 || (_templateObject63 = _taggedTemplateLiteral(["Cookbookbat"]))),
+  perFight: COOKBOOK_INGREDIENTS
+}, {
+  familiar: $familiar(_templateObject64 || (_templateObject64 = _taggedTemplateLiteral(["Mini Kiwi"]))),
+  perFight: () => clamp(totalFamiliarWeight($familiar(_templateObject65 || (_templateObject65 = _taggedTemplateLiteral(["Mini Kiwi"])))) * 0.005, 0, 1) * price($item(_templateObject66 || (_templateObject66 = _taggedTemplateLiteral(["mini kiwi"]))))
+}, {
+  familiar: $familiar(_templateObject67 || (_templateObject67 = _taggedTemplateLiteral(["Quantum Entangler"]))),
+  perFight: () => price($item(_templateObject68 || (_templateObject68 = _taggedTemplateLiteral(["quantized familiar experience"])))) / 11
+}, {
+  familiar: $familiar(_templateObject69 || (_templateObject69 = _taggedTemplateLiteral(["Peace Turkey"]))),
+  perFight: () => average($items(_templateObject70 || (_templateObject70 = _taggedTemplateLiteral(["whirled peas, whirled peas, piece of cake, peace shooter"])))) * (0.24 + kolmafia.squareRoot(totalFamiliarWeight($familiar(_templateObject71 || (_templateObject71 = _taggedTemplateLiteral(["Peace Turkey"]))))) / 100) / 2
+}, {
+  familiar: $familiar(_templateObject72 || (_templateObject72 = _taggedTemplateLiteral(["XO Skeleton"]))),
+  perFight: () => average($items(_templateObject73 || (_templateObject73 = _taggedTemplateLiteral(["X, O"])))) / 9
+}];
+var SKELETON = $familiar(_templateObject74 || (_templateObject74 = _taggedTemplateLiteral(["Skeleton of Crimbo Past"])));
+// Almost every trick fight is this kid (a dude: 0.5 knucklebones a fight;
+// 2026-12-16 saw ~0.53). libram returns 0 once _knuckleboneDrops hits 100.
+var TRICK_MONSTER = $monster(_templateObject75 || (_templateObject75 = _taggedTemplateLiteral(["kid who is too old to be Trick-or-Treating"])));
+
+/**
+ * garbo's knucklebone value (garbo-lib value.ts): the best of the skeleton
+ * shop's top-tier items, over 2,687, its average price in knucklebones.
+ * Knucklebones can't be sold, so this is what they buy, not what they fetch.
+ */
+function knuckleboneValue() {
+  return Math.max.apply(Math, _toConsumableArray($items(_templateObject76 || (_templateObject76 = _taggedTemplateLiteral(["tiny plastic sword, A Crimbo Carol, Ch. 1, Rethinking Candy"], ["tiny plastic sword, A Crimbo Carol\\, Ch. 1, Rethinking Candy"]))).map(price))) / 2687;
+}
+function expectedFights(d) {
+  var n = d.familiar.dropsToday;
+  var fights = Array.isArray(d.expected) ? d.expected[n] : d.expected(n);
+  return fights && fights > 0 ? fights : Infinity;
+}
+
+/** Every owned candidate, best first. */
+function fightFamiliarOptions() {
+  var exclude = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var options = [];
+  if (have$1(SKELETON)) {
+    var bones = expectedBones(TRICK_MONSTER);
+    if (bones > 0) {
+      var each = knuckleboneValue();
+      options.push({
+        familiar: SKELETON,
+        perFight: bones * each,
+        limited: true,
+        fightsPerDrop: 1 / bones,
+        note: "".concat(bones, " knucklebones/fight at ").concat(fmtMeat(each), " each (").concat(get("_knuckleboneDrops"), "/100 today)")
+      });
+    }
+  }
+  if (have$1(RIFTLET)) {
+    var weight = totalFamiliarWeight(RIFTLET);
+    var advs = clamp(RIFTLET_ADVS_PER_LB * weight, 0, 1);
+    var turnValue = estimateWeenValue().perTurn;
+    options.push({
+      familiar: RIFTLET,
+      perFight: advs * turnValue,
+      limited: false,
+      note: "".concat(advs.toFixed(3), " adventures/fight at ").concat(weight, " lb, x ").concat(fmtMeat(turnValue), "/turn")
+    });
+  }
+  var _iterator = _createForOfIteratorHelper(DROPPERS),
+    _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var _d$extra;
+      var d = _step.value;
+      if (!have$1(d.familiar)) continue;
+      var fights = expectedFights(d);
+      if (fights === Infinity) continue;
+      var drop = Array.isArray(d.drop) ? average(d.drop) : price(d.drop);
+      options.push({
+        familiar: d.familiar,
+        perFight: drop / fights + (((_d$extra = d.extra) === null || _d$extra === void 0 ? void 0 : _d$extra.call(d)) ?? 0),
+        limited: true,
+        fightsPerDrop: fights,
+        note: "drop ".concat(d.familiar.dropsToday + 1, " (").concat(fmtMeat(drop), ") every ~").concat(fights.toFixed(1), " fights")
+      });
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  var _iterator2 = _createForOfIteratorHelper(CONSTANT),
+    _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+      var c = _step2.value;
+      if (!have$1(c.familiar)) continue;
+      options.push({
+        familiar: c.familiar,
+        perFight: c.perFight(),
+        limited: false,
+        note: "constant rate"
+      });
+    }
+
+    // A familiar can be in both lists (the Cookbookbat: one recipe a day on top
+    // of endless ingredients). Keep its better entry; while that's the limited
+    // one, say what it falls back to once the drop is done.
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+  var best = new Map();
+  for (var _i = 0, _options = options; _i < _options.length; _i++) {
+    var o = _options[_i];
+    var seen = best.get(o.familiar);
+    if (!seen) {
+      best.set(o.familiar, o);
+      continue;
+    }
+    var _ref = o.perFight > seen.perFight ? [o, seen] : [seen, o],
+      _ref2 = _slicedToArray(_ref, 2),
+      hi = _ref2[0],
+      lo = _ref2[1];
+    best.set(o.familiar, hi.limited && !lo.limited ? _objectSpread2(_objectSpread2({}, hi), {}, {
+      floor: lo.perFight,
+      note: "".concat(hi.note, "; then ").concat(fmtMeat(lo.perFight), "/fight for good")
+    }) : hi);
+  }
+  return _toConsumableArray(best.values()).filter(o => !exclude.includes(o.familiar)).sort((a, b) => b.perFight - a.perFight);
+}
+
+/**
+ * Whether the best familiar can have the rest of the turns in one go: it has
+ * no limit, or what it's worth for good (its floor) already beats everything
+ * else. Limited values only fall and constant ones stay put, so nothing can
+ * overtake it later.
+ */
+function runsTheRest(options) {
+  var _options2 = _slicedToArray(options, 2),
+    best = _options2[0],
+    next = _options2[1];
+  if (!best || !best.limited) return true;
+  return best.floor !== undefined && best.floor >= ((next === null || next === void 0 ? void 0 : next.perFight) ?? 0);
+}
+
+/** Owned familiars that are out of drops for today, and why. */
+function exhaustedFamiliars() {
+  var fresh = new Set(fightFamiliarOptions().map(o => o.familiar));
+  var out = [];
+  if (have$1(SKELETON) && !fresh.has(SKELETON)) {
+    out.push({
+      familiar: SKELETON,
+      note: "".concat(get("_knuckleboneDrops"), "/100 knucklebones today")
+    });
+  }
+  var _iterator3 = _createForOfIteratorHelper(DROPPERS),
+    _step3;
+  try {
+    var _loop = function _loop() {
+      var d = _step3.value;
+      if (!have$1(d.familiar) || fresh.has(d.familiar) || out.some(o => o.familiar === d.familiar)) return 1; // continue
+      var absinthe = d.familiar === $familiar(_templateObject77 || (_templateObject77 = _taggedTemplateLiteral(["Green Pixie"]))) && have$1($effect(_templateObject78 || (_templateObject78 = _taggedTemplateLiteral(["Absinthe-Minded"]))));
+      out.push({
+        familiar: d.familiar,
+        note: absinthe ? "no absinthe while Absinthe-Minded" : "".concat(d.familiar.dropsToday, " drops today, no more")
+      });
+    };
+    for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+      if (_loop()) continue;
+    }
+  } catch (err) {
+    _iterator3.e(err);
+  } finally {
+    _iterator3.f();
+  }
+  return out;
+}
+
+/**
+ * Prints the ranking; `cap weenfamiliars`. Colours as in the other reports:
+ * the pick in green, the rest in the default text colour, exhausted ones in
+ * gray, so it reads on a dark gCLI too.
+ */
+function reportFightFamiliars() {
+  var count = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 12;
+  var options = fightFamiliarOptions();
+  kolmafia.print("Fresh familiars for trick-or-treat fights, meat per fight:", "blue");
+  if (!options.length) kolmafia.print("  none");
+  var restNow = runsTheRest(options);
+  options.slice(0, count).forEach((o, i) => {
+    var how = i === 0 && restNow ? " (rest of the turns)" : o.limited ? " (rechecked each block)" : "";
+    var line = "".concat(fmtMeat(o.perFight), "  ").concat(o.familiar).concat(how, " -- ").concat(o.note);
+    if (i === 0) kolmafia.print(line, "green");else kolmafia.print(line);
+  });
+  var exhausted = exhaustedFamiliars();
+  if (exhausted.length) {
+    kolmafia.print("Exhausted familiars, no more drops today:", "blue");
+    var _iterator4 = _createForOfIteratorHelper(exhausted),
+      _step4;
+    try {
+      for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
+        var e = _step4.value;
+        kolmafia.print("         ".concat(e.familiar, " -- ").concat(e.note), "gray");
+      }
+    } catch (err) {
+      _iterator4.e(err);
+    } finally {
+      _iterator4.f();
+    }
+  }
+}
+
+var _templateObject$a;
 
 /**
  * Ported from daily-cap.ash's aftercore_actions().
@@ -5974,12 +6646,13 @@ function aftercoreActions(isMorning, doRealms, valueOverride) {
 }
 
 /**
- * Ported from daily-cap.ash's trick_or_treat(). It uses VALUE_MORNING
- * regardless of isMorning -- that's the original behavior, not a typo.
+ * Ported from daily-cap.ash's trick_or_treat(). The leg is valued at
+ * `cap_valueWeen` if set, else the leg's usual value (daily-cap.ash used
+ * VALUE_MORNING for both legs).
  */
 function trickOrTreat(isMorning) {
   kolmafia.print("starting to knock on doors");
-  var loopValue = VALUE_MORNING;
+  var loopValue = VALUE_WEEN_OVERRIDE || (isMorning ? VALUE_MORNING : VALUE_EVENING);
   kolmafia.print("ween loop; value is: ".concat(loopValue));
   _set("valueOfAdventure", loopValue);
   genericLoopStuff();
@@ -5996,25 +6669,86 @@ function trickOrTreat(isMorning) {
   kolmafia.cliExecute("CONSUME ALL");
 
   // trick/treat
-  var weenCommand = 'freecandy familiar "Temporal Riftlet"';
-  kolmafia.print("weening: ".concat(weenCommand));
-  kolmafia.cliExecute(weenCommand);
+  // One outfit for treats and tricks, so freecandy never wears (and loses) a
+  // costume hat -- see prep.ts. Fetched from the closet/display case if it's
+  // worth it, and put back after, even if freecandy throws. (An abort can't be
+  // caught; then pvp-safety re-closets anything valuable at the end of the day.)
+  var plan = planTreatOutfit();
+  if (!plan) throw new Error("No outfit to trick-or-treat in");
+  var pulled = pullTreatOutfit(plan);
+  try {
+    runFreecandy(plan.outfit);
 
-  // overdrink
-  if (isMorning) {
-    if (kolmafia.myAdventures() > WORTHWHILE_ADVS) {
-      kolmafia.print("Trying to overdrink while there's still adventures left", "red");
-      throw new Error("shouldn't be drinking here");
+    // overdrink
+    if (isMorning) {
+      if (kolmafia.myAdventures() > WORTHWHILE_ADVS) {
+        kolmafia.print("Trying to overdrink while there's still adventures left", "red");
+        throw new Error("shouldn't be drinking here");
+      }
+
+      // we only do this in the morning to eke out a few more WEEN turns; in
+      // the evening we do this as part of the nightcap, since the turns are
+      // better spent garbo'ing with a real familiar the next day
+      stooperDrink();
+      drinkNightcap(loopValue, true);
+      runFreecandy(plan.outfit);
     }
-
-    // we only do this in the morning to eke out a few more WEEN turns; in
-    // the evening we do this as part of the nightcap, since the turns are
-    // better spent garbo'ing with a real familiar the next day
-    stooperDrink();
-    drinkNightcap(loopValue, true);
-    kolmafia.cliExecute(weenCommand);
+  } finally {
+    putBack(pulled);
   }
   useCenser();
+}
+var BLOCK_FIGHTS = 5;
+
+/**
+ * Trick-or-treats in `outfit` until the adventures run out, with the
+ * familiar worth the most meat per fight (src/ween/fightFamiliar): one block
+ * at a time while that's one whose drops run out or slow down (the Skeleton
+ * of Crimbo Past and other drop familiars), then the rest of the turns once
+ * the best one is unlimited (the Riftlet, or a constant-rate dropper) or what
+ * it's worth for good already beats the rest (the Cookbookbat; runsTheRest).
+ *
+ * A familiar that goes three times its expected fights per drop without
+ * dropping anything it counts (dropsToday / _knuckleboneDrops) is set aside
+ * for the day, and a block that changes nothing (no turn spent, no house
+ * visited) ends the loop, so it can't spin.
+ */
+function runFreecandy(outfit) {
+  // cap_weenFreecandyFights lets freecandy dress the fights itself (a costume
+  // hat plus its best fight gear). Only safe with a freecandy that takes the
+  // hat off for treats (RooftopTal fork, pending upstream); an older one loses
+  // a hat every block. Off by default: fight in the treat outfit too.
+  var outfits = get("cap_weenFreecandyFights", false) ? "treatOutfit=\"".concat(outfit, "\"") : "treatOutfit=\"".concat(outfit, "\" trickOutfit=\"").concat(outfit, "\"");
+  var progress = () => "".concat(kolmafia.myTurncount(), "|").concat(get("_trickOrTreatBlock", ""));
+  var dropCount = familiar => familiar === $familiar(_templateObject$a || (_templateObject$a = _taggedTemplateLiteral(["Skeleton of Crimbo Past"]))) ? get("_knuckleboneDrops", 0) : familiar.dropsToday;
+  var setAside = [];
+  var last = null;
+  var dryFights = 0;
+  for (;;) {
+    var options = fightFamiliarOptions(setAside);
+    var best = options[0];
+    if (runsTheRest(options)) {
+      var familiar = best ? " familiar \"".concat(best.familiar, "\"") : "";
+      var _command = "freecandy".concat(familiar, " ").concat(outfits);
+      kolmafia.print("weening".concat(best ? " (".concat(fmtMeat(best.perFight), "/fight: ").concat(best.note, ")") : "", ": ").concat(_command));
+      kolmafia.cliExecute(_command);
+      return;
+    }
+    var before = progress();
+    var dropsBefore = dropCount(best.familiar);
+    var command = "freecandy 1 familiar \"".concat(best.familiar, "\" ").concat(outfits);
+    kolmafia.print("weening (".concat(fmtMeat(best.perFight), "/fight: ").concat(best.note, "): ").concat(command));
+    kolmafia.cliExecute(command);
+    if (progress() === before) return;
+    var dropped = dropCount(best.familiar) > dropsBefore;
+    dryFights = dropped ? 0 : (last === best.familiar ? dryFights : 0) + BLOCK_FIGHTS;
+    last = best.familiar;
+    if (dryFights > 3 * (best.fightsPerDrop ?? Infinity)) {
+      kolmafia.print("".concat(best.familiar, " dropped nothing in ").concat(dryFights, " fights; leaving it out for today"), "orange");
+      setAside.push(best.familiar);
+      dryFights = 0;
+    }
+  }
 }
 
 var _templateObject$9;
@@ -6840,6 +7574,18 @@ var args = Args.create("cap", "Captain Yaksworth's daily turns.", {
     help: "Do the prep, then stop before ascending.",
     setting: ""
   }),
+  weenvalue: Args.flag({
+    help: "Print what a turn of trick-or-treating looks to be worth against a garbo turn, then stop.",
+    setting: ""
+  }),
+  weenoutfits: Args.flag({
+    help: "List the best trick-or-treating outfits, whether we own them and what the missing pieces cost, then stop.",
+    setting: ""
+  }),
+  weenfamiliars: Args.flag({
+    help: "Rank the familiars for trick-or-treat fights by meat per fight, then stop.",
+    setting: ""
+  }),
   skipween: Args.flag({
     help: "Run a normal day on Halloween instead of aborting (without farm=ween, cap refuses to run on Halloween).",
     setting: ""
@@ -6930,6 +7676,20 @@ function main(command) {
   // (October 31) together, " / "-separated, both as "Halloween", and goes by
   // the rollover date rather than the wall clock.
   var isHalloween = kolmafia.holiday().split(" / ").includes("Halloween");
+  if (args.weenvalue) {
+    reportWeenValue();
+    return;
+  }
+  if (args.weenoutfits) {
+    reportTreatOutfits();
+    return;
+  }
+  if (args.weenfamiliars) {
+    reportFightFamiliars();
+    return;
+  }
+  // Shown before the guard, so the choice it asks for is an informed one.
+  if (isHalloween) reportWeenValue();
   if (isHalloween && args.farm !== "ween" && !args.skipween) {
     throw new Error("It's Halloween! Run `cap farm=ween`, or `cap skipween` to skip trick-or-treating today.");
   }
