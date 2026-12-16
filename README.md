@@ -182,9 +182,33 @@ copies, no Barf Mountain), then `freecandy` for the rest of the turns. The
 morning leg then overdrinks and runs freecandy again -- trick-or-treating
 works falling-down drunk. No PirateRealm finish or FantasyRealm on a ween day.
 
+Commands, each of which prints and stops:
+
+    cap weenoutfits   the best trick-or-treating outfits in the game: owned,
+                      in the closet/display case, or missing (and their cost)
+
 `set cap_valueWeen = <meat>` pins valueOfAdventure for ween legs (garbo's
 diet, the overdrink). Unset, each leg uses its usual value
 (`cap_valueMorning` / `cap_valueEvening`).
+
+cap picks the outfit and passes it to freecandy as both `treatOutfit` and
+`trickOutfit` (`src/ween/prep.ts`):
+
+- **One outfit, no costume hat.** Left to itself freecandy fights its tricks in
+  a Halloween costume hat (invisible bag, witch hat, beholed bedsheet, wolfman
+  mask, pumpkinhead mask, mummy costume), then does the next block's treat
+  houses still wearing it unless the treat outfit has a hat. KoL throws away a
+  costume hat worn at a treat house -- every one of them. On 2026-12-16 that
+  ate ~51 mummy costumes (~13k each), then a wolfman mask, and KoLmafia losing
+  track of the hat crashed freecandy. Any full outfit counts as a costume for
+  tricks too, and the trick monsters are trivial, so cap has freecandy fight
+  in the treat outfit and no hat is ever worn.
+- **Closet and display case.** freecandy only sees outfits whose pieces are in
+  inventory, and pvp-safety closets anything over 20k. If an outfit with
+  pieces in the closet or display case beats the best one in hand by more than
+  5%, cap takes them out, and puts them back afterwards (also if freecandy
+  throws; a hard abort can't be caught, but then pvp-safety re-closets them at
+  the end of the day).
 
 ## Migration status
 

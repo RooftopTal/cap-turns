@@ -13,6 +13,7 @@ import { drinkNightcap } from "../consumption/drinkNightcap";
 import { genericLoopStuff } from "./loop";
 import { stooperDrink } from "../consumption/stooperDrink";
 import { useCenser } from "../daily/useCenser";
+import { planTreatOutfit, pullTreatOutfit, putBack } from "../ween/prep";
 
 /**
  * Ported from daily-cap.ash's aftercore_actions().
@@ -94,25 +95,41 @@ export function trickOrTreat(isMorning: boolean): void {
   cliExecute("CONSUME ALL");
 
   // trick/treat
-  const weenCommand = 'freecandy familiar "Temporal Riftlet"';
-  print(`weening: ${weenCommand}`);
-  cliExecute(weenCommand);
+  // One outfit for treats and tricks, so freecandy never wears (and loses) a
+  // costume hat -- see prep.ts. Fetched from the closet/display case if it's
+  // worth it, and put back after, even if freecandy throws. (An abort can't be
+  // caught; then pvp-safety re-closets anything valuable at the end of the day.)
+  const plan = planTreatOutfit();
+  if (!plan) throw new Error("No outfit to trick-or-treat in");
+  const pulled = pullTreatOutfit(plan);
+  try {
+    runFreecandy(plan.outfit);
 
-  // overdrink
-  if (isMorning) {
-    if (myAdventures() > WORTHWHILE_ADVS) {
-      print("Trying to overdrink while there's still adventures left", "red");
-      throw new Error("shouldn't be drinking here");
+    // overdrink
+    if (isMorning) {
+      if (myAdventures() > WORTHWHILE_ADVS) {
+        print("Trying to overdrink while there's still adventures left", "red");
+        throw new Error("shouldn't be drinking here");
+      }
+
+      // we only do this in the morning to eke out a few more WEEN turns; in
+      // the evening we do this as part of the nightcap, since the turns are
+      // better spent garbo'ing with a real familiar the next day
+      stooperDrink();
+      drinkNightcap(loopValue, true);
+
+      runFreecandy(plan.outfit);
     }
-
-    // we only do this in the morning to eke out a few more WEEN turns; in
-    // the evening we do this as part of the nightcap, since the turns are
-    // better spent garbo'ing with a real familiar the next day
-    stooperDrink();
-    drinkNightcap(loopValue, true);
-
-    cliExecute(weenCommand);
+  } finally {
+    putBack(pulled);
   }
 
   useCenser();
+}
+
+/** Trick-or-treats in `outfit` (for treats and tricks both) until the adventures run out. */
+function runFreecandy(outfit: string): void {
+  const command = `freecandy familiar "Temporal Riftlet" treatOutfit="${outfit}" trickOutfit="${outfit}"`;
+  print(`weening: ${command}`);
+  cliExecute(command);
 }

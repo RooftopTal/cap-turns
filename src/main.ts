@@ -22,6 +22,7 @@ import { checkTickets } from "./mall/tickets";
 import { triggerStandardAscension } from "./ascensions/triggerStandardAscension";
 import { brightfeatherVolcano } from "./brightfeather/volcano";
 import { isCharacter } from "./lib/character";
+import { reportTreatOutfits } from "./ween/prep";
 import { resetCodpiece } from "./codpiece/gems";
 import { reportMysTest } from "./daily/mysTestReport";
 
@@ -64,6 +65,10 @@ export const args = Args.create("cap", "Captain Yaksworth's daily turns.", {
   }),
   manual: Args.flag({
     help: "Do the prep, then stop before ascending.",
+    setting: "",
+  }),
+  weenoutfits: Args.flag({
+    help: "List the best trick-or-treating outfits, whether we own them and what the missing pieces cost, then stop.",
     setting: "",
   }),
   skipween: Args.flag({
@@ -165,6 +170,10 @@ export function main(command?: string): void {
   // (October 31) together, " / "-separated, both as "Halloween", and goes by
   // the rollover date rather than the wall clock.
   const isHalloween = holiday().split(" / ").includes("Halloween");
+  if (args.weenoutfits) {
+    reportTreatOutfits();
+    return;
+  }
   if (isHalloween && args.farm !== "ween" && !args.skipween) {
     throw new Error("It's Halloween! Run `cap farm=ween`, or `cap skipween` to skip trick-or-treating today.");
   }
