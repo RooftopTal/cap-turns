@@ -172,6 +172,20 @@ misread:
 shows each override next to the mall price (red if they're more than 25%
 apart) and a REALMS section with today's estimates.
 
+## Halloween (`farm=ween`)
+
+On Halloween `cap` refuses to run without a choice: `cap farm=ween` to
+trick-or-treat with freecandy, or `cap skipween` for a normal garbo day.
+
+A ween leg runs `garbo target=cockroach nobarf` (dailies, diet, the cockroach
+copies, no Barf Mountain), then `freecandy` for the rest of the turns. The
+morning leg then overdrinks and runs freecandy again -- trick-or-treating
+works falling-down drunk. No PirateRealm finish or FantasyRealm on a ween day.
+
+`set cap_valueWeen = <meat>` pins valueOfAdventure for ween legs (garbo's
+diet, the overdrink). Unset, each leg uses its usual value
+(`cap_valueMorning` / `cap_valueEvening`).
+
 ## Migration status
 
 Ported:

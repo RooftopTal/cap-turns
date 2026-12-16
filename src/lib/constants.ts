@@ -32,6 +32,12 @@ export const VALUE_OVERDRUNK = numberPref("cap_valueOverdrunk", 6000);
 
 export const VALUE_NIGHTCAP = VALUE_MORNING;
 
+/** valueOfAdventure for a trick-or-treating (farm=ween) leg, which garbo's
+ * diet and the overdrink use; `cap_valueWeen`. Unset (0), each leg uses its
+ * usual value: VALUE_MORNING or VALUE_EVENING. `cap weenvalue` prints what a
+ * turn of trick-or-treating looks to be worth, to set it from. */
+export const VALUE_WEEN_OVERRIDE = numberPref("cap_valueWeen", 0);
+
 /**
  * Halfway between the two halves of the loop, for a leg that is neither: the
  * farming that follows a multi-day ascension finishing. It runs in the

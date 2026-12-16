@@ -5,6 +5,7 @@ import {
   VALUE_EVENING,
   VALUE_MORNING,
   VALUE_OVERDRUNK,
+  VALUE_WEEN_OVERRIDE,
   WORTHWHILE_ADVS,
 } from "../lib/constants";
 import { assertReachedTrashIsland, checkWorthGarboing, garboTarget, safeGarbo } from "./cap_garbo";
@@ -69,12 +70,13 @@ export function aftercoreActions(isMorning: boolean, doRealms: boolean, valueOve
 }
 
 /**
- * Ported from daily-cap.ash's trick_or_treat(). It uses VALUE_MORNING
- * regardless of isMorning -- that's the original behavior, not a typo.
+ * Ported from daily-cap.ash's trick_or_treat(). The leg is valued at
+ * `cap_valueWeen` if set, else the leg's usual value (daily-cap.ash used
+ * VALUE_MORNING for both legs).
  */
 export function trickOrTreat(isMorning: boolean): void {
   print("starting to knock on doors");
-  const loopValue = VALUE_MORNING;
+  const loopValue = VALUE_WEEN_OVERRIDE || (isMorning ? VALUE_MORNING : VALUE_EVENING);
   print(`ween loop; value is: ${loopValue}`);
   set("valueOfAdventure", loopValue);
 
