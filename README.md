@@ -184,11 +184,38 @@ copies, no Barf Mountain), then `freecandy` for the rest of the turns. The
 morning leg then overdrinks and runs freecandy again -- trick-or-treating
 works falling-down drunk. No PirateRealm finish or FantasyRealm on a ween day.
 
+Each freecandy run's fights get the familiar worth the most meat per fight
+(`src/ween/fightFamiliar.ts`, `cap weenfamiliars` to see the ranking):
+
+- the Skeleton of Crimbo Past until today's 100 knucklebones: libram's 0.5 a
+  fight against the trick-or-treat kid (a dude), each valued the way garbo
+  does it, as the dearest of tiny plastic sword, A Crimbo Carol Ch. 1 and
+  Rethinking Candy over 2,687. If those prices ever fall far enough, the
+  skeleton drops down the list by itself;
+- the Temporal Riftlet: freecandy's ~0.00124 bonus adventures per pound per
+  fight, each worth a turn of trick-or-treating (the `weenvalue` estimate);
+- garbo's drop familiars (Astral Badger, Baby Sandworm, Cookbookbat, Green
+  Pixie, Jill-of-All-Trades and the rest), at garbo's expected fights per
+  drop for today's drop count and the current mall price;
+- garbo's constant-rate droppers (Shorter-Order Cook, Peace Turkey, ...).
+
+Meat familiars are left out: trick-or-treat monsters drop almost no meat.
+Only owned familiars count, and one whose drops for the day are used up
+leaves the list. While the best is one whose drops run out or slow down, cap
+runs a block at a time and asks again; once the best is unlimited (the
+Riftlet, a constant-rate dropper), it gets the rest of the turns. So does a
+familiar whose for-good value already beats everything else: the Cookbookbat
+drops one recipe a day on top of endless ingredients, and if the ingredients
+alone top the list, there's no need to recheck after its recipe. A familiar
+that goes three times its expected fights per drop without a drop is left out
+for the day, and a block that changes nothing ends the leg, so it can't spin.
+
 Commands, each of which prints and stops:
 
     cap weenvalue     the estimate, plus what cap would fetch for it
     cap weenoutfits   the best trick-or-treating outfits in the game: owned,
                       in the closet/display case, or missing (and their cost)
+    cap weenfamiliars the fight familiars, ranked by meat per fight
 
 The estimate follows freecandy's own maths (`src/ween/weenValue.ts`), per
 block of 12 houses at 5 adventures: 3 outfit candies (x1.6 with a

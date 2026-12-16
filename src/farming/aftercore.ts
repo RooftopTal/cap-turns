@@ -1,5 +1,5 @@
-import { cliExecute, myAdventures, print } from "kolmafia";
-import { get, set } from "libram";
+import { cliExecute, Familiar, myAdventures, myTurncount, print } from "kolmafia";
+import { $familiar, get, have, set } from "libram";
 import {
   TURNS_TO_SAVE_OVERNIGHT,
   VALUE_EVENING,
@@ -13,7 +13,8 @@ import { drinkNightcap } from "../consumption/drinkNightcap";
 import { genericLoopStuff } from "./loop";
 import { stooperDrink } from "../consumption/stooperDrink";
 import { useCenser } from "../daily/useCenser";
-import { planTreatOutfit, pullTreatOutfit, putBack } from "../ween/prep";
+import { fmtMeat, planTreatOutfit, pullTreatOutfit, putBack } from "../ween/prep";
+import { fightFamiliarOptions, runsTheRest } from "../ween/fightFamiliar";
 
 /**
  * Ported from daily-cap.ash's aftercore_actions().
@@ -127,7 +128,21 @@ export function trickOrTreat(isMorning: boolean): void {
   useCenser();
 }
 
-/** Trick-or-treats in `outfit` until the adventures run out. */
+const BLOCK_FIGHTS = 5;
+
+/**
+ * Trick-or-treats in `outfit` until the adventures run out, with the
+ * familiar worth the most meat per fight (src/ween/fightFamiliar): one block
+ * at a time while that's one whose drops run out or slow down (the Skeleton
+ * of Crimbo Past and other drop familiars), then the rest of the turns once
+ * the best one is unlimited (the Riftlet, or a constant-rate dropper) or what
+ * it's worth for good already beats the rest (the Cookbookbat; runsTheRest).
+ *
+ * A familiar that goes three times its expected fights per drop without
+ * dropping anything it counts (dropsToday / _knuckleboneDrops) is set aside
+ * for the day, and a block that changes nothing (no turn spent, no house
+ * visited) ends the loop, so it can't spin.
+ */
 function runFreecandy(outfit: string): void {
   // cap_weenFreecandyFights lets freecandy dress the fights itself (a costume
   // hat plus its best fight gear). Only safe with a freecandy that takes the
@@ -136,7 +151,36 @@ function runFreecandy(outfit: string): void {
   const outfits = get("cap_weenFreecandyFights", false)
     ? `treatOutfit="${outfit}"`
     : `treatOutfit="${outfit}" trickOutfit="${outfit}"`;
-  const command = `freecandy familiar "Temporal Riftlet" ${outfits}`;
-  print(`weening: ${command}`);
-  cliExecute(command);
+  const progress = () => `${myTurncount()}|${get("_trickOrTreatBlock", "")}`;
+  const dropCount = (familiar: Familiar) =>
+    familiar === $familiar`Skeleton of Crimbo Past` ? get("_knuckleboneDrops", 0) : familiar.dropsToday;
+  const setAside: Familiar[] = [];
+  let last: Familiar | null = null;
+  let dryFights = 0;
+
+  for (;;) {
+    const options = fightFamiliarOptions(setAside);
+    const best = options[0];
+    if (runsTheRest(options)) {
+      const familiar = best ? ` familiar "${best.familiar}"` : "";
+      const command = `freecandy${familiar} ${outfits}`;
+      print(`weening${best ? ` (${fmtMeat(best.perFight)}/fight: ${best.note})` : ""}: ${command}`);
+      cliExecute(command);
+      return;
+    }
+    const before = progress();
+    const dropsBefore = dropCount(best.familiar);
+    const command = `freecandy 1 familiar "${best.familiar}" ${outfits}`;
+    print(`weening (${fmtMeat(best.perFight)}/fight: ${best.note}): ${command}`);
+    cliExecute(command);
+    if (progress() === before) return;
+    const dropped = dropCount(best.familiar) > dropsBefore;
+    dryFights = dropped ? 0 : (last === best.familiar ? dryFights : 0) + BLOCK_FIGHTS;
+    last = best.familiar;
+    if (dryFights > 3 * (best.fightsPerDrop ?? Infinity)) {
+      print(`${best.familiar} dropped nothing in ${dryFights} fights; leaving it out for today`, "orange");
+      setAside.push(best.familiar);
+      dryFights = 0;
+    }
+  }
 }

@@ -24,6 +24,7 @@ import { brightfeatherVolcano } from "./brightfeather/volcano";
 import { isCharacter } from "./lib/character";
 import { reportWeenValue } from "./ween/weenValue";
 import { reportTreatOutfits } from "./ween/prep";
+import { reportFightFamiliars } from "./ween/fightFamiliar";
 import { resetCodpiece } from "./codpiece/gems";
 import { reportMysTest } from "./daily/mysTestReport";
 
@@ -74,6 +75,10 @@ export const args = Args.create("cap", "Captain Yaksworth's daily turns.", {
   }),
   weenoutfits: Args.flag({
     help: "List the best trick-or-treating outfits, whether we own them and what the missing pieces cost, then stop.",
+    setting: "",
+  }),
+  weenfamiliars: Args.flag({
+    help: "Rank the familiars for trick-or-treat fights by meat per fight, then stop.",
     setting: "",
   }),
   skipween: Args.flag({
@@ -181,6 +186,10 @@ export function main(command?: string): void {
   }
   if (args.weenoutfits) {
     reportTreatOutfits();
+    return;
+  }
+  if (args.weenfamiliars) {
+    reportFightFamiliars();
     return;
   }
   // Shown before the guard, so the choice it asks for is an informed one.
