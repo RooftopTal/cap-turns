@@ -176,6 +176,8 @@ apart) and a REALMS section with today's estimates.
 
 On Halloween `cap` refuses to run without a choice: `cap farm=ween` to
 trick-or-treat with freecandy, or `cap skipween` for a normal garbo day.
+Before it refuses, it prints an estimate to choose with (green if a turn of
+trick-or-treating beats a garbo turn at `cap_valueMorning`, red if not).
 
 A ween leg runs `garbo target=cockroach nobarf` (dailies, diet, the cockroach
 copies, no Barf Mountain), then `freecandy` for the rest of the turns. The
@@ -184,8 +186,15 @@ works falling-down drunk. No PirateRealm finish or FantasyRealm on a ween day.
 
 Commands, each of which prints and stops:
 
+    cap weenvalue     the estimate, plus what cap would fetch for it
     cap weenoutfits   the best trick-or-treating outfits in the game: owned,
                       in the closet/display case, or missing (and their cost)
+
+The estimate follows freecandy's own maths (`src/ween/weenValue.ts`), per
+block of 12 houses at 5 adventures: 3 outfit candies (x1.6 with a
+Trick-or-Treating Tot), a huge bowl of candy from the star house 1 block in 5,
+Prunets with the Tot, and 4 generic candies (which freecandy leaves out). The
+5 fights are free and their drops aren't counted. Current mall prices.
 
 `set cap_valueWeen = <meat>` pins valueOfAdventure for ween legs (garbo's
 diet, the overdrink). Unset, each leg uses its usual value
