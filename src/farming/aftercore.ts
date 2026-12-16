@@ -1,5 +1,5 @@
 import { cliExecute, myAdventures, print } from "kolmafia";
-import { set } from "libram";
+import { get, set } from "libram";
 import {
   TURNS_TO_SAVE_OVERNIGHT,
   VALUE_EVENING,
@@ -127,9 +127,16 @@ export function trickOrTreat(isMorning: boolean): void {
   useCenser();
 }
 
-/** Trick-or-treats in `outfit` (for treats and tricks both) until the adventures run out. */
+/** Trick-or-treats in `outfit` until the adventures run out. */
 function runFreecandy(outfit: string): void {
-  const command = `freecandy familiar "Temporal Riftlet" treatOutfit="${outfit}" trickOutfit="${outfit}"`;
+  // cap_weenFreecandyFights lets freecandy dress the fights itself (a costume
+  // hat plus its best fight gear). Only safe with a freecandy that takes the
+  // hat off for treats (RooftopTal fork, pending upstream); an older one loses
+  // a hat every block. Off by default: fight in the treat outfit too.
+  const outfits = get("cap_weenFreecandyFights", false)
+    ? `treatOutfit="${outfit}"`
+    : `treatOutfit="${outfit}" trickOutfit="${outfit}"`;
+  const command = `freecandy familiar "Temporal Riftlet" ${outfits}`;
   print(`weening: ${command}`);
   cliExecute(command);
 }

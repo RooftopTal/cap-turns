@@ -212,6 +212,12 @@ cap picks the outfit and passes it to freecandy as both `treatOutfit` and
   track of the hat crashed freecandy. Any full outfit counts as a costume for
   tricks too, and the trick monsters are trivial, so cap has freecandy fight
   in the treat outfit and no hat is ever worn.
+
+  With a freecandy that takes the hat off before treat houses (the fix in the
+  RooftopTal fork, pending upstream), `set cap_weenFreecandyFights = true` lets
+  freecandy dress the fights itself again: one costume hat, bought once and
+  kept, plus its best fight gear in every other slot. Leave it off with any
+  other freecandy, or it loses a hat every block.
 - **Closet and display case.** freecandy only sees outfits whose pieces are in
   inventory, and pvp-safety closets anything over 20k. If an outfit with
   pieces in the closet or display case beats the best one in hand by more than
